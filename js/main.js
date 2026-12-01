@@ -190,6 +190,7 @@
     let animating = false;
     let cancelAnim = false;
     let hasPlayed = false;
+    let sleepCleanup = null;
 
     function setTitleText(text, showCursor) {
       heroTitle.textContent = '';
@@ -203,10 +204,9 @@
 
     function sleep(ms) {
       return new Promise(resolve => {
+        if (cancelAnim) { resolve(); return; }
         const id = setTimeout(resolve, ms);
-        const check = setInterval(() => {
-          if (cancelAnim) { clearTimeout(id); clearInterval(check); resolve(); }
-        }, 50);
+        sleepCleanup = () => { clearTimeout(id); resolve(); };
       });
     }
 
@@ -263,6 +263,7 @@
     heroTitle.addEventListener('mouseleave', () => {
       if (animating) {
         cancelAnim = true;
+        if (sleepCleanup) { sleepCleanup(); sleepCleanup = null; }
         setTimeout(() => {
           setTitleText(ORIGINAL, false);
           animating = false;

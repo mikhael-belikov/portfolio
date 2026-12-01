@@ -11,7 +11,7 @@
   var gl = canvas.getContext('webgl', { alpha: false, antialias: false });
   if (!gl) return;
 
-  var MAX_RIPPLES = 32;
+  var MAX_RIPPLES = 16;
 
   var vertSrc = 'attribute vec2 a_pos; void main(){gl_Position=vec4(a_pos,0.,1.);}';
 
@@ -209,7 +209,7 @@
     uRipples.push(gl.getUniformLocation(prog, 'u_ripples[' + i + ']'));
   }
 
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   function resize() {
     var w = window.innerWidth;
     var h = window.innerHeight;
