@@ -8,7 +8,9 @@ Thumbs.db
 *.docx
 *.jsx
 PAWTECTOR_prototype*.html
-assets/
+assets/*.webp
+assets/*.png
+assets/cursor/
 css/cursor.css
 js/cursor.js
 js/eraser.js
