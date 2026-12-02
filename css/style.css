@@ -170,6 +170,42 @@
   --font-heading: 'Space Mono', monospace;
 }
 
+[data-dimension="offpath"] {
+  --bg-primary: #1a140a;
+  --bg-secondary: #201a10;
+  --text-primary: #e5dcc8;
+  --text-secondary: #99876b;
+  --accent: #f59e0b;
+  --accent-glow: rgba(245, 158, 11, 0.25);
+  --card-bg: rgba(245, 158, 11, 0.04);
+  --card-border: rgba(245, 158, 11, 0.15);
+  --font-heading: 'Space Mono', monospace;
+}
+
+[data-dimension="signedout"] {
+  --bg-primary: #1a0a0a;
+  --bg-secondary: #201010;
+  --text-primary: #e5c8c8;
+  --text-secondary: #996b6b;
+  --accent: #ef4444;
+  --accent-glow: rgba(239, 68, 68, 0.25);
+  --card-bg: rgba(239, 68, 68, 0.04);
+  --card-border: rgba(239, 68, 68, 0.15);
+  --font-heading: 'Space Mono', monospace;
+}
+
+[data-dimension="personalproject"] {
+  --bg-primary: #140a1a;
+  --bg-secondary: #1a1020;
+  --text-primary: #dcc8e5;
+  --text-secondary: #876b99;
+  --accent: #a855f7;
+  --accent-glow: rgba(168, 85, 247, 0.25);
+  --card-bg: rgba(168, 85, 247, 0.04);
+  --card-border: rgba(168, 85, 247, 0.15);
+  --font-heading: 'Space Mono', monospace;
+}
+
 [data-dimension="propdesign"] {
   --bg-primary: #0f1926;
   --bg-secondary: #152030;

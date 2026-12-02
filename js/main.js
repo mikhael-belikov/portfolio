@@ -7,14 +7,17 @@
   const DIM_META = {
     hub:             { index: 0, label: 'HUB' },
     prototypes:      { index: 1, label: 'GAME PROTOTYPES' },
-    propdesign:      { index: 2, label: 'PROP DESIGN' },
-    characterdesign: { index: 3, label: 'CHARACTER DESIGN' },
-    gamedesign:      { index: 4, label: 'GAME DESIGN' },
-    storytelling:    { index: 5, label: 'STORYTELLING' },
-    culture:         { index: 6, label: 'GAMING CULTURE' },
-    about:           { index: 7, label: 'ABOUT ME' },
-    skills:          { index: 8, label: 'SKILLS' },
-    achievements:    { index: 9, label: 'ACHIEVEMENTS' }
+    offpath:         { index: 2, label: 'OFF PATH' },
+    signedout:       { index: 3, label: 'SIGNED OUT' },
+    propdesign:      { index: 4, label: 'PROP DESIGN' },
+    characterdesign: { index: 5, label: 'CHARACTER DESIGN' },
+    gamedesign:      { index: 6, label: 'GAME DESIGN' },
+    personalproject: { index: 7, label: 'PERSONAL PROJECT' },
+    storytelling:    { index: 8, label: 'STORYTELLING' },
+    culture:         { index: 9, label: 'GAMING CULTURE' },
+    about:           { index: 10, label: 'ABOUT ME' },
+    skills:          { index: 11, label: 'SKILLS' },
+    achievements:    { index: 12, label: 'ACHIEVEMENTS' }
   };
 
   const PROJECT_DATA = {
@@ -33,6 +36,29 @@
       pipeline: 'Built with HTML5. Features 45° Cult of the Lamb-style camera, melee/ranged enemy AI, and weapon-switching between The Party-Monger gauntlet and sword+gun.',
       tools: ['HTML5 Canvas', 'JavaScript', 'AI Pathfinding'],
       playUrl: 'work/Game Prototypes/party_crasher_2_5d_action_brawler_prototype.html',
+    },
+    'offpath-proto': {
+      title: 'Off Path',
+      subtitle: 'Narrative Adventure — 1st Place Game Jam Winner',
+      brief: 'A browser-based narrative adventure built in a team of four (4d1t7a, roreverover, ANirban14, Ash) using the Wick Editor. Stepping off the beaten path puts players face-to-face with demons, eccentric locals, and the direct consequences of their own choices.',
+      pipeline: 'Built during the 5-day Indie Harbour Game Jam (August 4–9, 2026) with the theme "The Road Less Travelled". Placed 1st in the Indian indie developer community jam, judged across Fun, Theme, Artwork, Audio, and Narrative. 100% hand-crafted art, narrative, and audio; AI used strictly for basic code assistance.',
+      tools: ['Wick Editor', 'JavaScript', 'HTML5', 'Narrative Design'],
+      externalUrl: 'https://4d1t7a.itch.io/off-path',
+    },
+    'offpath': {
+      title: 'Off Path',
+      subtitle: '1st Place — Indie Harbour Game Jam (August 2026)',
+      brief: 'A browser-based narrative adventure built in a team of four (4d1t7a, roreverover, ANirban14, Ash) using the Wick Editor. Stepping off the beaten path puts players face-to-face with demons, eccentric locals, and the direct consequences of their own choices.',
+      pipeline: 'Theme: "The Road Less Travelled". Subverted the prompt with dark humor and consequence-driven dialogue encounters. Adapted to a last-minute engine switch mid-jam to deliver a functional web build before the deadline. Placed first in the Indian indie developer community jam, judged across Fun, Theme, Artwork, Audio, and Narrative. Engine: Wick Editor (Web/HTML5), JavaScript. Team size: 4. AI Policy: 100% hand-crafted art, narrative, and audio; AI used strictly for basic code assistance.',
+      tools: ['Wick Editor', 'JavaScript', 'HTML5', 'Narrative Design', 'Game Jam'],
+      externalUrl: 'https://4d1t7a.itch.io/off-path',
+    },
+    'signedout': {
+      title: 'Signed Out',
+      subtitle: 'Horror Survival Game Concept & Teaser — Teacher\'s Day Showcase (Semester 1)',
+      brief: 'A first-person survival horror teaser set inside a 1:1 3D recreation of the École Intuit Lab Delhi campus. Built during Semester 1 as a tribute to college mentors, the narrative centers on students trapped after hours under a punishing assignment deadline ("produce 3,000 swatches before leaving") as the familiar campus corridors turn hostile after dark.',
+      pipeline: 'Modeled the full interior layout of École Intuit Lab Delhi — classrooms, reception, lounges, and vending areas — from real-world spatial reference. Used low-key directional lighting, harsh shadows, and flickering practicals in Blender to transform everyday academic spaces into claustrophobic horror environments. Combined comic-style story panels, Hindi voice acting, and diegetic sound cues to ground the horror premise in student life. 1-week sprint for Teacher\'s Day. Role: 3D Environment Artist & Teaser Creator (Team Lab One / Nishe Studios).',
+      tools: ['Blender', '3D Environment', 'Lighting', 'Video Editing', 'Horror'],
     },
     'party-monger': {
       title: 'The Party-Monger',
@@ -84,6 +110,8 @@
       tools: ['Game Design', 'MDA Framework', 'UI/UX'],
       files: [
         {name: 'Game Pitch Document (DOCX)', path: 'work/Game Design/PAWTECTOR - Final Game Pitch Document.docx'},
+        {name: 'PAWTECTOR Pitch (PDF)', path: 'work/Game Design/PAWTECTOR.pdf'},
+        {name: 'PAWTECTOR Game Pitch (PDF)', path: 'work/Game Design/PAWTECTOR_ Game Pitch.pdf'},
         {name: 'Alto\'s Adventure Analysis (PDF)', path: 'work/Game Design/Alto\'s Adventure — Complete Game Design Analysis.pdf'},
         {name: 'Jetpack Joyride Analysis (PDF)', path: 'work/Game Design/Jetpack Joyride — Complete Game Design Analysis.pdf'},
         {name: 'Vector 2 Analysis (PDF)', path: 'work/Game Design/Vector 2 — Complete Game-Design Analysis (1).pdf'},
@@ -102,7 +130,7 @@
       brief: 'Build a story and AI-assisted animated teaser trailer around three prompt words: Steampunk, Daft Metal, and Eschaton.',
       pipeline: 'In a desaturated 9-to-5 world, corporate drone Arthur awakens as a conduit for Emerald Green Daft Metal—a rebellious cosmic energy triggered by music and pure human emotion—when clockwork invaders led by the skyscraper-sized titan Petite Ben breach reality with oppressive Victorian Blue Rays. Includes both the 5-Act Trailer Script and the Full Feature-Length Story Arc (Arthur, Stella, Ron, Paul, and the orbital Anchor clash).',
       tools: ['Screenwriting', 'AI Animation', 'Storytelling'],
-      images: ['work/Personal Project/arthur.png', 'work/Personal Project/stella.png', 'work/Personal Project/ron.png', 'work/Personal Project/paul.png', 'work/Personal Project/ben.png', 'work/Personal Project/anchor.png', 'work/Personal Project/ore.png', 'work/Personal Project/assault.png', 'work/Personal Project/brute.png', 'work/Personal Project/pawn.png', 'work/Personal Project/snipert.png', 'work/Personal Project/nissan.png', 'work/Personal Project/daft ray.png', 'work/Personal Project/victorian rays.png', 'work/Personal Project/firecracekr.png', 'work/Personal Project/launcerh.png'],
+      images: ['work/Personal Project/arthur.png', 'work/Personal Project/stella.png', 'work/Personal Project/ron.png', 'work/Personal Project/paul.png', 'work/Personal Project/ben.png', 'work/Personal Project/anchor.png', 'work/Personal Project/ore.png', 'work/Personal Project/assault.png', 'work/Personal Project/assaukt.png', 'work/Personal Project/brute.png', 'work/Personal Project/pawn.png', 'work/Personal Project/snipert.png', 'work/Personal Project/nissan.png', 'work/Personal Project/belt.png', 'work/Personal Project/daft ray.png', 'work/Personal Project/victorian rays.png', 'work/Personal Project/firecracekr.png', 'work/Personal Project/launcerh.png', 'work/Personal Project/npc1.png', 'work/Personal Project/npc2.png', 'work/Personal Project/npc3.png', 'work/Personal Project/npc4.png', 'work/Personal Project/npc5.png', 'work/Personal Project/1.1.png', 'work/Personal Project/1.2.png', 'work/Personal Project/1.3.png', 'work/Personal Project/1.4.png', 'work/Personal Project/1.5.png', 'work/Personal Project/2.1.png', 'work/Personal Project/2.2.png', 'work/Personal Project/2.3.png', 'work/Personal Project/2.4.png', 'work/Personal Project/3.1.png', 'work/Personal Project/3.2.png', 'work/Personal Project/3.3.png', 'work/Personal Project/3.4.png', 'work/Personal Project/3.5.png', 'work/Personal Project/3.6.png', 'work/Personal Project/4.1.png', 'work/Personal Project/4.2.png', 'work/Personal Project/4.3.png', 'work/Personal Project/4.4.png', 'work/Personal Project/5.1.png', 'work/Personal Project/5.2.png', 'work/Personal Project/5.3.png', 'work/Personal Project/5.4.png', 'work/Personal Project/6.1.png', 'work/Personal Project/6.2.png', 'work/Personal Project/6.3.png', 'work/Personal Project/6.4.png'],
       files: [
         {name: 'Trailer Script & Story (DOCX)', path: "work/Personal Project/TRAILER'S Story & Script.docx"},
         {name: 'Daft Energy Brief (DOCX)', path: 'work/Personal Project/DAFT ENERGY BRIEF.docx'},
@@ -166,7 +194,7 @@
         document.body.dataset.dimension = dim;
         const meta = DIM_META[dim];
         if (meta && hudLabel) {
-          hudLabel.textContent = `DIM // 0${meta.index}: ${meta.label}`;
+          hudLabel.textContent = 'DIM // ' + (meta.index < 10 ? '0' : '') + meta.index + ': ' + meta.label;
         }
         hudPills.forEach(p => {
           p.classList.toggle('active', p.dataset.target === dim);
@@ -224,6 +252,13 @@
         visualsHTML += '<a class="modal-play-btn" href="' + encodeURI(data.playUrl) + '" target="_blank" rel="noopener noreferrer">';
         visualsHTML += '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>';
         visualsHTML += ' Play Full Screen</a>';
+        visualsHTML += '</div>';
+      }
+      if (data.externalUrl) {
+        visualsHTML += '<div class="modal-play-container">';
+        visualsHTML += '<a class="modal-play-btn" href="' + encodeURI(data.externalUrl) + '" target="_blank" rel="noopener noreferrer">';
+        visualsHTML += '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>';
+        visualsHTML += ' Play on itch.io</a>';
         visualsHTML += '</div>';
       }
       if (data.images && data.images.length) {
