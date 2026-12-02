@@ -7,17 +7,16 @@
   const DIM_META = {
     hub:             { index: 0, label: 'HUB' },
     prototypes:      { index: 1, label: 'GAME PROTOTYPES' },
-    offpath:         { index: 2, label: 'OFF PATH' },
-    signedout:       { index: 3, label: 'SIGNED OUT' },
-    propdesign:      { index: 4, label: 'PROP DESIGN' },
-    characterdesign: { index: 5, label: 'CHARACTER DESIGN' },
-    gamedesign:      { index: 6, label: 'GAME DESIGN' },
-    personalproject: { index: 7, label: 'PERSONAL PROJECT' },
-    storytelling:    { index: 8, label: 'STORYTELLING' },
-    culture:         { index: 9, label: 'GAMING CULTURE' },
-    about:           { index: 10, label: 'ABOUT ME' },
-    skills:          { index: 11, label: 'SKILLS' },
-    achievements:    { index: 12, label: 'ACHIEVEMENTS' }
+    signedout:       { index: 2, label: 'SIGNED OUT' },
+    propdesign:      { index: 3, label: 'PROP DESIGN' },
+    characterdesign: { index: 4, label: 'CHARACTER DESIGN' },
+    gamedesign:      { index: 5, label: 'GAME DESIGN' },
+    personalproject: { index: 6, label: 'PERSONAL PROJECT' },
+    storytelling:    { index: 7, label: 'STORYTELLING' },
+    culture:         { index: 8, label: 'GAMING CULTURE' },
+    about:           { index: 9, label: 'ABOUT ME' },
+    skills:          { index: 10, label: 'SKILLS' },
+    achievements:    { index: 11, label: 'ACHIEVEMENTS' }
   };
 
   const PROJECT_DATA = {
@@ -39,17 +38,9 @@
     },
     'offpath-proto': {
       title: 'Off Path',
-      subtitle: 'Narrative Adventure — 1st Place Game Jam Winner',
+      subtitle: '1st Place Winner — Indie Harbour Game Jam (August 2026)',
       brief: 'A browser-based narrative adventure built in a team of four (4d1t7a, roreverover, ANirban14, Ash) using the Wick Editor. Stepping off the beaten path puts players face-to-face with demons, eccentric locals, and the direct consequences of their own choices.',
-      pipeline: 'Built during the 5-day Indie Harbour Game Jam (August 4–9, 2026) with the theme "The Road Less Travelled". Placed 1st in the Indian indie developer community jam, judged across Fun, Theme, Artwork, Audio, and Narrative. 100% hand-crafted art, narrative, and audio; AI used strictly for basic code assistance.',
-      tools: ['Wick Editor', 'JavaScript', 'HTML5', 'Narrative Design'],
-      externalUrl: 'https://4d1t7a.itch.io/off-path',
-    },
-    'offpath': {
-      title: 'Off Path',
-      subtitle: '1st Place — Indie Harbour Game Jam (August 2026)',
-      brief: 'A browser-based narrative adventure built in a team of four (4d1t7a, roreverover, ANirban14, Ash) using the Wick Editor. Stepping off the beaten path puts players face-to-face with demons, eccentric locals, and the direct consequences of their own choices.',
-      pipeline: 'Theme: "The Road Less Travelled". Subverted the prompt with dark humor and consequence-driven dialogue encounters. Adapted to a last-minute engine switch mid-jam to deliver a functional web build before the deadline. Placed first in the Indian indie developer community jam, judged across Fun, Theme, Artwork, Audio, and Narrative. Engine: Wick Editor (Web/HTML5), JavaScript. Team size: 4. AI Policy: 100% hand-crafted art, narrative, and audio; AI used strictly for basic code assistance.',
+      pipeline: 'Theme: "The Road Less Travelled". Subverted the prompt with dark humor and consequence-driven dialogue encounters. Adapted to a last-minute engine switch mid-jam to deliver a functional web build before the deadline. Placed first in the Indian indie developer community jam, judged across Fun, Theme, Artwork, Audio, and Narrative. Engine: Wick Editor (Web/HTML5), JavaScript. Team size: 4. Development window: 5 days (August 4–9, 2026). AI Policy: 100% hand-crafted art, narrative, and audio; AI used strictly for basic code assistance.',
       tools: ['Wick Editor', 'JavaScript', 'HTML5', 'Narrative Design', 'Game Jam'],
       externalUrl: 'https://4d1t7a.itch.io/off-path',
     },
@@ -59,6 +50,9 @@
       brief: 'A first-person survival horror teaser set inside a 1:1 3D recreation of the École Intuit Lab Delhi campus. Built during Semester 1 as a tribute to college mentors, the narrative centers on students trapped after hours under a punishing assignment deadline ("produce 3,000 swatches before leaving") as the familiar campus corridors turn hostile after dark.',
       pipeline: 'Modeled the full interior layout of École Intuit Lab Delhi — classrooms, reception, lounges, and vending areas — from real-world spatial reference. Used low-key directional lighting, harsh shadows, and flickering practicals in Blender to transform everyday academic spaces into claustrophobic horror environments. Combined comic-style story panels, Hindi voice acting, and diegetic sound cues to ground the horror premise in student life. 1-week sprint for Teacher\'s Day. Role: 3D Environment Artist & Teaser Creator (Team Lab One / Nishe Studios).',
       tools: ['Blender', '3D Environment', 'Lighting', 'Video Editing', 'Horror'],
+      files: [
+        {name: 'Final Teaser Video (Google Drive)', path: 'https://drive.google.com/drive/folders/1hM6lbp0bLG83va29UYH0RElWbKLGZ0AE?usp=drive_link', external: true},
+      ],
     },
     'party-monger': {
       title: 'The Party-Monger',
@@ -112,6 +106,16 @@
         {name: 'Game Pitch Document (DOCX)', path: 'work/Game Design/PAWTECTOR - Final Game Pitch Document.docx'},
         {name: 'PAWTECTOR Pitch (PDF)', path: 'work/Game Design/PAWTECTOR.pdf'},
         {name: 'PAWTECTOR Game Pitch (PDF)', path: 'work/Game Design/PAWTECTOR_ Game Pitch.pdf'},
+        {name: 'Midterm Presentation (PPTX)', path: 'work/Game Design/Pawtector_Aditya_MidTerm_GameDesign.pptx'},
+      ],
+    },
+    'gd-analysis': {
+      title: 'Game Pitches & Analysis',
+      subtitle: 'Competitive Game Design Breakdowns',
+      brief: 'In-depth game design analyses using the MDA framework, breaking down mechanics, dynamics, and aesthetics of successful mobile runner and action games.',
+      pipeline: 'Comprehensive competitive breakdowns of Alto\'s Adventure, Jetpack Joyride, and Vector 2 — examining core loops, progression systems, monetisation models, art direction, and player retention strategies.',
+      tools: ['Game Design', 'MDA Framework', 'Analysis'],
+      files: [
         {name: 'Alto\'s Adventure Analysis (PDF)', path: 'work/Game Design/Alto\'s Adventure — Complete Game Design Analysis.pdf'},
         {name: 'Jetpack Joyride Analysis (PDF)', path: 'work/Game Design/Jetpack Joyride — Complete Game Design Analysis.pdf'},
         {name: 'Vector 2 Analysis (PDF)', path: 'work/Game Design/Vector 2 — Complete Game-Design Analysis (1).pdf'},
@@ -132,6 +136,7 @@
       tools: ['Screenwriting', 'AI Animation', 'Storytelling'],
       images: ['work/Personal Project/arthur.png', 'work/Personal Project/stella.png', 'work/Personal Project/ron.png', 'work/Personal Project/paul.png', 'work/Personal Project/ben.png', 'work/Personal Project/anchor.png', 'work/Personal Project/ore.png', 'work/Personal Project/assault.png', 'work/Personal Project/assaukt.png', 'work/Personal Project/brute.png', 'work/Personal Project/pawn.png', 'work/Personal Project/snipert.png', 'work/Personal Project/nissan.png', 'work/Personal Project/belt.png', 'work/Personal Project/daft ray.png', 'work/Personal Project/victorian rays.png', 'work/Personal Project/firecracekr.png', 'work/Personal Project/launcerh.png', 'work/Personal Project/npc1.png', 'work/Personal Project/npc2.png', 'work/Personal Project/npc3.png', 'work/Personal Project/npc4.png', 'work/Personal Project/npc5.png', 'work/Personal Project/1.1.png', 'work/Personal Project/1.2.png', 'work/Personal Project/1.3.png', 'work/Personal Project/1.4.png', 'work/Personal Project/1.5.png', 'work/Personal Project/2.1.png', 'work/Personal Project/2.2.png', 'work/Personal Project/2.3.png', 'work/Personal Project/2.4.png', 'work/Personal Project/3.1.png', 'work/Personal Project/3.2.png', 'work/Personal Project/3.3.png', 'work/Personal Project/3.4.png', 'work/Personal Project/3.5.png', 'work/Personal Project/3.6.png', 'work/Personal Project/4.1.png', 'work/Personal Project/4.2.png', 'work/Personal Project/4.3.png', 'work/Personal Project/4.4.png', 'work/Personal Project/5.1.png', 'work/Personal Project/5.2.png', 'work/Personal Project/5.3.png', 'work/Personal Project/5.4.png', 'work/Personal Project/6.1.png', 'work/Personal Project/6.2.png', 'work/Personal Project/6.3.png', 'work/Personal Project/6.4.png'],
       files: [
+        {name: 'Teaser & Assets (Google Drive)', path: 'https://drive.google.com/drive/folders/1LhW_3V_cwd7PVS-VKeiCzK2bnqLQ7YDa?usp=sharing', external: true},
         {name: 'Trailer Script & Story (DOCX)', path: "work/Personal Project/TRAILER'S Story & Script.docx"},
         {name: 'Daft Energy Brief (DOCX)', path: 'work/Personal Project/DAFT ENERGY BRIEF.docx'},
         {name: 'Daft Ore Firecracker (DOCX)', path: 'work/Personal Project/DAFT ORE FIRECRACKER.docx'},

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Playfair+Display:wght@600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body data-dimension="hub">
 
@@ -37,7 +37,6 @@
     <nav class="hud-nav" id="hud-nav">
       <button class="hud-pill active" data-target="hub" data-interactive>Hub</button>
       <button class="hud-pill" data-target="prototypes" data-interactive>Prototypes</button>
-      <button class="hud-pill" data-target="offpath" data-interactive>Off Path</button>
       <button class="hud-pill" data-target="signedout" data-interactive>Signed Out</button>
       <button class="hud-pill" data-target="propdesign" data-interactive>Prop</button>
       <button class="hud-pill" data-target="characterdesign" data-interactive>Character</button>
@@ -61,14 +60,13 @@
         <p class="hero-school">Ecole Intuit Lab Delhi &middot; Second Year</p>
         <div class="portal-pills">
           <button class="portal-pill" data-target="prototypes" data-interactive>01 Play Prototypes</button>
-          <button class="portal-pill" data-target="offpath" data-interactive>02 Off Path</button>
-          <button class="portal-pill" data-target="signedout" data-interactive>03 Signed Out</button>
-          <button class="portal-pill" data-target="propdesign" data-interactive>04 Prop Design</button>
-          <button class="portal-pill" data-target="characterdesign" data-interactive>05 Character Design</button>
-          <button class="portal-pill" data-target="gamedesign" data-interactive>06 Game Design</button>
-          <button class="portal-pill" data-target="personalproject" data-interactive>07 Personal Project</button>
-          <button class="portal-pill" data-target="storytelling" data-interactive>08 Storytelling</button>
-          <button class="portal-pill" data-target="culture" data-interactive>09 Gaming Culture</button>
+          <button class="portal-pill" data-target="signedout" data-interactive>02 Signed Out</button>
+          <button class="portal-pill" data-target="propdesign" data-interactive>03 Prop Design</button>
+          <button class="portal-pill" data-target="characterdesign" data-interactive>04 Character Design</button>
+          <button class="portal-pill" data-target="gamedesign" data-interactive>05 Game Design</button>
+          <button class="portal-pill" data-target="personalproject" data-interactive>06 Personal Project</button>
+          <button class="portal-pill" data-target="storytelling" data-interactive>07 Storytelling</button>
+          <button class="portal-pill" data-target="culture" data-interactive>08 Gaming Culture</button>
           <button class="portal-pill" data-target="about" data-interactive>About Me</button>
           <button class="portal-pill" data-target="skills" data-interactive>Skills</button>
           <button class="portal-pill" data-target="achievements" data-interactive>Achievements</button>
@@ -95,9 +93,9 @@
             <div class="card-thumb"><div class="card-placeholder" style="--ph-hue:130"><svg class="ph-icon" viewBox="0 0 48 48"><polygon points="18,12 36,24 18,36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></div></div>
             <div class="card-info"><h3>WALNAUTR</h3><p>2.5D Arena Brawler</p><div class="card-tags"><span>Playable</span><span>HTML5</span></div></div>
           </article>
-          <article class="project-card" data-interactive data-project="offpath-proto">
+          <article class="project-card card-highlight" data-interactive data-project="offpath-proto">
             <div class="card-thumb"><div class="card-placeholder" style="--ph-hue:40"><svg class="ph-icon" viewBox="0 0 48 48"><path d="M10 38c4-6 8-20 14-20s6 8 14 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></div></div>
-            <div class="card-info"><h3>Off Path</h3><p>Narrative Adventure &mdash; Game Jam Winner</p><div class="card-tags"><span>Playable</span><span>itch.io</span></div></div>
+            <div class="card-info"><h3>Off Path <span class="card-badge">Game Jam 1st Place</span></h3><p>Browser Narrative Adventure &mdash; Indie Harbour 2026</p><div class="card-tags"><span>Playable</span><span>itch.io</span><span>Wick Editor</span></div></div>
           </article>
         </div>
       </div>
@@ -105,30 +103,11 @@
 
     <div class="section-divider" aria-hidden="true"></div>
 
-    <!-- ════════════ 02 — OFF PATH (GAME JAM) ════════════ -->
-    <section class="dimension" id="dim-offpath" data-dim="offpath">
-      <div class="dim-inner">
-        <div class="dim-header">
-          <span class="dim-number">02</span>
-          <h2 class="dim-title">Off Path &mdash; Indie Harbour Game Jam</h2>
-          <p class="dim-desc">1st Place Winner &mdash; &ldquo;The Road Less Travelled&rdquo; theme &mdash; August 2026</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card" data-interactive data-project="offpath">
-            <div class="card-thumb"><div class="card-placeholder" style="--ph-hue:40"><svg class="ph-icon" viewBox="0 0 48 48"><path d="M10 38c4-6 8-20 14-20s6 8 14 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 14l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
-            <div class="card-info"><h3>Off Path</h3><p>Browser-Based Narrative Adventure</p><div class="card-tags"><span>1st Place</span><span>Wick Editor</span><span>5-Day Jam</span></div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider" aria-hidden="true"></div>
-
-    <!-- ════════════ 03 — SIGNED OUT (HORROR TEASER) ════════════ -->
+    <!-- ════════════ 02 — SIGNED OUT (HORROR TEASER) ════════════ -->
     <section class="dimension" id="dim-signedout" data-dim="signedout">
       <div class="dim-inner">
         <div class="dim-header">
-          <span class="dim-number">03</span>
+          <span class="dim-number">02</span>
           <h2 class="dim-title">Signed Out &mdash; Horror Survival Teaser</h2>
           <p class="dim-desc">&ldquo;Not everyone makes it past the final bell!&rdquo; &mdash; Teacher&rsquo;s Day Showcase, Semester 1</p>
         </div>
@@ -147,7 +126,7 @@
     <section class="dimension" id="dim-propdesign" data-dim="propdesign">
       <div class="dim-inner">
         <div class="dim-header">
-          <span class="dim-number">04</span>
+          <span class="dim-number">03</span>
           <h2 class="dim-title">Concept Art &mdash; Object / Prop</h2>
           <p class="dim-desc">Props, gadgets, weaponized everyday objects, and iconic redesigns.</p>
         </div>
@@ -174,7 +153,7 @@
     <section class="dimension" id="dim-characterdesign" data-dim="characterdesign">
       <div class="dim-inner">
         <div class="dim-header">
-          <span class="dim-number">05</span>
+          <span class="dim-number">04</span>
           <h2 class="dim-title">Concept Art &mdash; Character Design</h2>
           <p class="dim-desc">Style studies, original IPs, and production-ready character sheets.</p>
         </div>
@@ -197,7 +176,7 @@
     <section class="dimension" id="dim-gamedesign" data-dim="gamedesign">
       <div class="dim-inner">
         <div class="dim-header">
-          <span class="dim-number">06</span>
+          <span class="dim-number">05</span>
           <h2 class="dim-title">Game Design</h2>
           <p class="dim-desc">Systems design, game pitch documents, and competitive analysis.</p>
         </div>
@@ -205,6 +184,10 @@
           <article class="project-card" data-interactive data-project="pawtector">
             <div class="card-thumb"><div class="card-placeholder" style="--ph-hue:170"><svg class="ph-icon" viewBox="0 0 48 48"><circle cx="18" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="24" cy="30" rx="12" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="28" r="2" fill="currentColor" opacity="0.4"/><circle cx="28" cy="28" r="2" fill="currentColor" opacity="0.4"/></svg></div></div>
             <div class="card-info"><h3>PAWTECTOR</h3><p>Game Pitch &amp; Design Docs</p><div class="card-tags"><span>Game Design</span><span>MDA Framework</span></div></div>
+          </article>
+          <article class="project-card" data-interactive data-project="gd-analysis">
+            <div class="card-thumb"><div class="card-placeholder" style="--ph-hue:30"><svg class="ph-icon" viewBox="0 0 48 48"><path d="M8 8h20l8 8v24a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M28 8v8h8M14 24h16M14 30h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+            <div class="card-info"><h3>Game Pitches &amp; Analysis</h3><p>Competitive Game Design Breakdowns</p><div class="card-tags"><span>MDA Framework</span><span>Analysis</span></div></div>
           </article>
           <article class="project-card" data-interactive data-project="walnautr">
             <div class="card-thumb"><div class="card-placeholder" style="--ph-hue:170"><svg class="ph-icon" viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="18" y1="20" x2="18" y2="28" stroke="currentColor" stroke-width="1.5"/><line x1="14" y1="24" x2="22" y2="24" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="22" r="2" fill="currentColor"/><circle cx="36" cy="26" r="2" fill="currentColor"/></svg></div></div>
@@ -224,7 +207,7 @@
     <section class="dimension" id="dim-personalproject" data-dim="personalproject">
       <div class="dim-inner">
         <div class="dim-header">
-          <span class="dim-number">07</span>
+          <span class="dim-number">06</span>
           <h2 class="dim-title">Personal Project</h2>
           <p class="dim-desc">Original animated film, character designs, environment art, and world-building.</p>
         </div>
@@ -243,7 +226,7 @@
     <section class="dimension" id="dim-storytelling" data-dim="storytelling">
       <div class="dim-inner">
         <div class="dim-header">
-          <span class="dim-number">08</span>
+          <span class="dim-number">07</span>
           <h2 class="dim-title">Storytelling &amp; Personal IP</h2>
           <p class="dim-desc">Original scripts, genre fiction, narrative design, and worldbuilding.</p>
         </div>
@@ -266,7 +249,7 @@
     <section class="dimension" id="dim-culture" data-dim="culture">
       <div class="dim-inner">
         <div class="dim-header">
-          <span class="dim-number">09</span>
+          <span class="dim-number">08</span>
           <h2 class="dim-title">Gaming Culture</h2>
           <p class="dim-desc">Academic research, critical analysis, and cultural commentary on games.</p>
         </div>
@@ -500,6 +483,6 @@
   </div>
 
   <script src="js/liquid.js?v=8"></script>
-  <script src="js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
 </body>
 </html>
