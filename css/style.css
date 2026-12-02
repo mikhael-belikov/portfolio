@@ -158,6 +158,18 @@
   --font-heading: 'Caveat', cursive;
 }
 
+[data-dimension="prototypes"] {
+  --bg-primary: #0a1a0f;
+  --bg-secondary: #102015;
+  --text-primary: #c8e5d0;
+  --text-secondary: #6b9978;
+  --accent: #4ade80;
+  --accent-glow: rgba(74, 222, 128, 0.25);
+  --card-bg: rgba(74, 222, 128, 0.04);
+  --card-border: rgba(74, 222, 128, 0.15);
+  --font-heading: 'Space Mono', monospace;
+}
+
 [data-dimension="propdesign"] {
   --bg-primary: #0f1926;
   --bg-secondary: #152030;
@@ -639,6 +651,48 @@ body::after {
   background: rgba(96, 165, 250, 0.15);
   border-color: #60a5fa;
   color: #fff;
+}
+
+.modal-play-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.modal-play-iframe {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 8px;
+  background: #000;
+}
+.modal-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #4ade80;
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+.modal-play-btn:hover {
+  background: #22c55e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(74, 222, 128, 0.3);
+}
+
+.footer-link.copied {
+  background: #4ade80;
+  color: #000;
+  border-color: #4ade80;
 }
 
 .modal-right {

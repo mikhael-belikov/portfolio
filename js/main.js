@@ -6,17 +6,34 @@
 
   const DIM_META = {
     hub:             { index: 0, label: 'HUB' },
-    propdesign:      { index: 1, label: 'PROP DESIGN' },
-    characterdesign: { index: 2, label: 'CHARACTER DESIGN' },
-    gamedesign:      { index: 3, label: 'GAME DESIGN' },
-    storytelling:    { index: 4, label: 'STORYTELLING' },
-    culture:         { index: 5, label: 'GAMING CULTURE' },
-    about:           { index: 6, label: 'ABOUT ME' },
-    skills:          { index: 7, label: 'SKILLS' },
-    achievements:    { index: 8, label: 'ACHIEVEMENTS' }
+    prototypes:      { index: 1, label: 'GAME PROTOTYPES' },
+    propdesign:      { index: 2, label: 'PROP DESIGN' },
+    characterdesign: { index: 3, label: 'CHARACTER DESIGN' },
+    gamedesign:      { index: 4, label: 'GAME DESIGN' },
+    storytelling:    { index: 5, label: 'STORYTELLING' },
+    culture:         { index: 6, label: 'GAMING CULTURE' },
+    about:           { index: 7, label: 'ABOUT ME' },
+    skills:          { index: 8, label: 'SKILLS' },
+    achievements:    { index: 9, label: 'ACHIEVEMENTS' }
   };
 
   const PROJECT_DATA = {
+    'pawtector-proto': {
+      title: 'PAWTECTOR',
+      subtitle: 'One-Button Endless Runner',
+      brief: 'A one-button endless runner where you protect a puppy from obstacles. Tap or click to jump — time it right to survive.',
+      pipeline: 'Built with HTML5 Canvas and vanilla JavaScript. Features GMTK-style physics tuning, custom sprite sheets, and responsive touch/click controls.',
+      tools: ['HTML5 Canvas', 'JavaScript', 'Game Physics'],
+      playUrl: 'work/Game Prototypes/PAWTECTOR_prototype-v5.html',
+    },
+    'walnautr-proto': {
+      title: 'WALNAUTR',
+      subtitle: '2.5D Arena Brawler',
+      brief: 'A 2.5D arena combat prototype featuring melee/ranged combat, enemy AI, and weapon-switching mechanics.',
+      pipeline: 'Built with HTML5. Features 45° Cult of the Lamb-style camera, melee/ranged enemy AI, and weapon-switching between The Party-Monger gauntlet and sword+gun.',
+      tools: ['HTML5 Canvas', 'JavaScript', 'AI Pathfinding'],
+      playUrl: 'work/Game Prototypes/party_crasher_2_5d_action_brawler_prototype.html',
+    },
     'party-monger': {
       title: 'The Party-Monger',
       subtitle: 'Hero Prop & Physical Build',
@@ -61,13 +78,12 @@
     },
     'pawtector': {
       title: 'PAWTECTOR',
-      subtitle: 'One-Button Endless Runner',
+      subtitle: 'Game Pitch & Design Docs',
       brief: 'Design and build a playable one-button game prototype using AI-assisted workflows alongside formal systems documentation.',
       pipeline: 'MDA-framework Game Concept & Systems Design Proposal (with competitive breakdowns of Jetpack Joyride, Alto\'s Adventure, and Vector 2), custom sprite sheets, GMTK-style physics tuning controls, and playable HTML build.',
-      tools: ['Game Design', 'Unity', 'C#', 'UI/UX'],
+      tools: ['Game Design', 'MDA Framework', 'UI/UX'],
       files: [
         {name: 'Game Pitch Document (DOCX)', path: 'work/Game Design/PAWTECTOR - Final Game Pitch Document.docx'},
-        {name: 'Play Prototype', path: 'work/Game Prototypes/PAWTECTOR_prototype-v5.html'},
         {name: 'Alto\'s Adventure Analysis (PDF)', path: 'work/Game Design/Alto\'s Adventure — Complete Game Design Analysis.pdf'},
         {name: 'Jetpack Joyride Analysis (PDF)', path: 'work/Game Design/Jetpack Joyride — Complete Game Design Analysis.pdf'},
         {name: 'Vector 2 Analysis (PDF)', path: 'work/Game Design/Vector 2 — Complete Game-Design Analysis (1).pdf'},
@@ -75,11 +91,10 @@
     },
     'walnautr': {
       title: 'WALNAUTR',
-      subtitle: 'Manny\'s World — 2.5D Arena Prototype & Pitch',
-      brief: 'Develop a playable game prototype and full studio-ready game pitch document.',
-      pipeline: 'Playable 2.5D arena combat prototype (45° Cult of the Lamb-style camera, melee/ranged enemy AI, weapon-switching between The Party-Monger gauntlet and sword+gun) + full Game Pitch Deck & Lore Bible (starring Manny, God of Party, battling a rival party-monopolizing chipmunk who is secretly the Devil in disguise).',
-      tools: ['Unity', 'C#', 'Game Design', 'Animation'],
-      files: [{name: 'Play Prototype', path: 'work/Game Prototypes/party_crasher_2_5d_action_brawler_prototype.html'}],
+      subtitle: 'Game Pitch & Lore Bible',
+      brief: 'Develop a full studio-ready game pitch document and lore bible for a 2.5D arena combat game.',
+      pipeline: 'Full Game Pitch Deck & Lore Bible starring Manny, God of Party, battling a rival party-monopolizing chipmunk who is secretly the Devil in disguise. Includes 45° Cult of the Lamb-style camera, melee/ranged enemy AI design, and weapon-switching mechanics.',
+      tools: ['Game Design', 'Narrative Design', 'Animation'],
     },
     'eschaton': {
       title: 'Eschaton Protocol',
@@ -127,6 +142,14 @@
         {name: 'Rough Research Notes (PDF)', path: 'work/Gaming culture/Rough Research Notes - Violence in Video Games RP (1).pdf'},
         {name: 'Notes to Research Paper (DOCX)', path: 'work/Gaming culture/Notes to research paper (1).docx'},
       ],
+    },
+    'gd-midterm': {
+      title: 'Game Design Fundamentals — Midterm',
+      subtitle: 'Midterm Assignment',
+      brief: 'Midterm assessment covering core game design fundamentals and theory.',
+      pipeline: 'Written examination of game design principles, mechanics, dynamics, aesthetics, and player experience frameworks.',
+      tools: ['Game Design', 'Theory', 'Academic Writing'],
+      files: [{name: 'Midterm Assignment (PDF)', path: 'work/Game Design/Game_Design_Fundamentals_Midterm_Assignment.pdf'}],
     }
   };
 
@@ -195,6 +218,14 @@
         .map(t => `<span class="modal-tag">${t}</span>`)
         .join('');
       let visualsHTML = '';
+      if (data.playUrl) {
+        visualsHTML += '<div class="modal-play-container">';
+        visualsHTML += '<iframe class="modal-play-iframe" src="' + encodeURI(data.playUrl) + '" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe>';
+        visualsHTML += '<a class="modal-play-btn" href="' + encodeURI(data.playUrl) + '" target="_blank" rel="noopener noreferrer">';
+        visualsHTML += '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>';
+        visualsHTML += ' Play Full Screen</a>';
+        visualsHTML += '</div>';
+      }
       if (data.images && data.images.length) {
         visualsHTML += '<div class="modal-gallery">';
         data.images.forEach(src => {
@@ -356,6 +387,23 @@
         e.target.style.color = '';
         e.target.classList.remove('highlighted');
       }
+    });
+  }
+
+  // ── Email: mailto + copy to clipboard ──
+  const emailLink = document.getElementById('email-link');
+  if (emailLink) {
+    emailLink.addEventListener('click', function (e) {
+      var addr = 'mystunknous@gmail.com';
+      navigator.clipboard.writeText(addr).then(function () {
+        var orig = emailLink.textContent;
+        emailLink.textContent = 'Copied!';
+        emailLink.classList.add('copied');
+        setTimeout(function () {
+          emailLink.textContent = orig;
+          emailLink.classList.remove('copied');
+        }, 1800);
+      }).catch(function () {});
     });
   }
 
