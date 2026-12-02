@@ -3,14 +3,17 @@
 node_modules/
 .DS_Store
 Thumbs.db
-*.pdf
 *.psd
-*.docx
 *.jsx
-PAWTECTOR_prototype*.html
 assets/*.webp
 assets/*.png
 assets/cursor/
 css/cursor.css
 js/cursor.js
 js/eraser.js
+
+# Allow all work/ files (portfolio deliverables)
+!work/**
+
+# Exclude large video files even from work/
+work/**/*.mp4

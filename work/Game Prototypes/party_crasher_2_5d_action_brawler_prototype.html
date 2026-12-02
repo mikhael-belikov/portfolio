@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PARTY CRASHER — 45° Cult-Style Storybook Diorama Prototype</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0b0510;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #fff7e6;
+        }
+        #game-shell {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 40%, #241033 0%, #09040d 100%);
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+        /* Ornate Storybook HUD */
+        .hud-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 22px;
+        }
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .panel-ornate {
+            background: linear-gradient(180deg, rgba(28, 13, 36, 0.92) 0%, rgba(15, 7, 20, 0.95) 100%);
+            border: 2px solid #d4a338;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 247, 230, 0.14);
+            border-radius: 14px;
+            padding: 10px 16px;
+        }
+        .stat-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #f3c669;
+            margin-bottom: 4px;
+        }
+        .bar-track {
+            width: 210px;
+            height: 13px;
+            background: #120817;
+            border: 1.5px solid #6b4c1e;
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+        .bar-fill-hp {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #b91c1c, #ef4444, #fb7185);
+            transition: width 0.12s ease-out;
+        }
+        .bar-fill-hype {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #d97706, #facc15, #fef08a);
+            transition: width 0.12s ease-out;
+        }
+        .hype-ready {
+            box-shadow: 0 0 16px #facc15, 0 0 28px #ec4899;
+            animation: pulseGlow 0.8s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+        .center-banner {
+            text-align: center;
+            padding: 8px 22px;
+        }
+        .wave-title {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: #fff7e6;
+            text-shadow: 0 2px 0 #180d1c, 0 0 12px rgba(244, 63, 94, 0.6);
+        }
+        .sub-stats {
+            font-size: 12px;
+            font-weight: 700;
+            color: #f3c669;
+            margin-top: 2px;
+        }
+        .hud-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .weapon-cards {
+            display: flex;
+            gap: 10px;
+        }
+        .weapon-card {
+            background: rgba(20, 10, 26, 0.88);
+            border: 2px solid #593e1b;
+            border-radius: 12px;
+            padding: 8px 13px;
+            min-width: 155px;
+            opacity: 0.65;
+            transition: all 0.15s ease;
+        }
+        .weapon-card.active {
+            opacity: 1;
+            border-color: #facc15;
+            background: linear-gradient(180deg, rgba(58, 22, 46, 0.94), rgba(24, 11, 31, 0.96));
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+            transform: translateY(-3px);
+        }
+        .curse-dock {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .medallion {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #3b194d, #16091f);
+            border: 2.5px solid #d4a338;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .medallion-cd {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 0%;
+            background: rgba(10, 4, 15, 0.82);
+            pointer-events: none;
+        }
+        .medallion-key {
+            font-size: 13px;
+            font-weight: 900;
+            color: #facc15;
+            z-index: 2;
+        }
+        .medallion-name {
+            font-size: 9px;
+            font-weight: 800;
+            line-height: 1.05;
+            color: #fff7e6;
+            z-index: 2;
+            padding: 0 4px;
+        }
+        .finisher-pill {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 2px solid #593e1b;
+            background: rgba(20, 10, 26, 0.9);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: #a1887f;
+        }
+        .finisher-pill.ready {
+            border-color: #facc15;
+            background: linear-gradient(90deg, #be123c, #d97706);
+            color: #fff7e6;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.65);
+        }
+        .mute-btn {
+            pointer-events: auto;
+            cursor: pointer;
+            background: rgba(28, 13, 36, 0.92);
+            border: 2px solid #d4a338;
+            color: #fff7e6;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .mute-btn:hover {
+            background: #421d54;
+        }
+        /* Overlays */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(36, 14, 48, 0.88), rgba(8, 3, 12, 0.96));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 30;
+        }
+        .overlay.hidden {
+            display: none;
+        }
+        .modal-card {
+            max-width: 720px;
+            width: 100%;
+            background: linear-gradient(180deg, #241030 0%, #120718 100%);
+            border: 3px solid #d4a338;
+            border-radius: 22px;
+            padding: 28px 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), inset 0 0 0 2px rgba(255, 247, 230, 0.12);
+            text-align: center;
+        }
+        .badge-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #facc15;
+            background: rgba(212, 163, 56, 0.16);
+            border: 1px solid #d4a338;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .game-logo {
+            font-size: 46px;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            margin: 0;
+            line-height: 1;
+            background: linear-gradient(180deg, #fff7e6 0%, #facc15 52%, #f43f5e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 0 #180d1c);
+        }
+        .lore-lead {
+            font-size: 14px;
+            line-height: 1.55;
+            color: #e9d8fd;
+            margin: 12px auto 20px;
+            max-width: 580px;
+        }
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 10px;
+            text-align: left;
+            margin-bottom: 22px;
+        }
+        .ctrl-box {
+            background: rgba(13, 6, 18, 0.78);
+            border: 1.5px solid #593e1b;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .ctrl-box strong {
+            color: #facc15;
+            display: block;
+            margin-bottom: 2px;
+            font-size: 12px;
+        }
+        .cta-btn {
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #180d1c;
+            background: linear-gradient(180deg, #fef08a 0%, #facc15 50%, #d97706 100%);
+            border: 3px solid #fff7e6;
+            border-radius: 14px;
+            padding: 14px 36px;
+            box-shadow: 0 8px 24px rgba(250, 204, 21, 0.45);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(250, 204, 21, 0.65);
+        }
+        .cta-btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <div id="game-shell">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Ornate Storybook HUD -->
+        <div class="hud-layer">
+            <div class="hud-top">
+                <div class="panel-ornate">
+                    <div class="stat-label">Manny • Divine Vitality</div>
+                    <div class="bar-track">
+                        <div id="hpBar" class="bar-fill-hp"></div>
+                    </div>
+                    <div class="stat-label" style="margin-top: 8px;">Party Hype Meter (Press F at 100%)</div>
+                    <div id="hypeTrack" class="bar-track">
+                        <div id="hypeBar" class="bar-fill-hype"></div>
+                    </div>
+                </div>
+
+                <div class="panel-ornate center-banner">
+                    <div id="waveLabel" class="wave-title">WAVE 1 • WALNAUTR CATHEDRAL</div>
+                    <div id="scoreLabel" class="sub-stats">SLAIN: 0 • SCORE: 0 • 45° STORYBOOK DIORAMA</div>
+                </div>
+
+                <div style="display:flex; gap:8px; align-items:flex-start;">
+                    <button id="muteBtn" class="mute-btn">SFX: ON</button>
+                </div>
+            </div>
+
+            <div class="hud-bottom">
+                <div class="weapon-cards">
+                    <div id="wep0Card" class="weapon-card active">
+                        <div class="stat-label">[1] THE PARTY-MONGER</div>
+                        <div style="font-size:11px; color:#fff7e6;">LMB: 3-Blade Slash • RMB: Walnut Slam</div>
+                    </div>
+                    <div id="wep1Card" class="weapon-card">
+                        <div class="stat-label">[2] GUNBLADE SABER</div>
+                        <div style="font-size:11px; color:#fff7e6;">LMB: Plasma Arc • RMB: Revolver Shot</div>
+                    </div>
+                </div>
+
+                <div class="curse-dock">
+                    <div class="medallion">
+                        <div id="cdSonic" class="medallion-cd"></div>
+                        <div class="medallion-key">[Q]</div>
+                        <div class="medallion-name">SONIC SCREAM</div>
+                    </div>
+                    <div class="medallion">
+                        <div id="cdDance" class="medallion-cd"></div>
+                        <div class="medallion-key">[E]</div>
+                        <div class="medallion-name">ENDLESS DANCE</div>
+                    </div>
+                    <div class="medallion">
+                        <div id="cdFrenzy" class="medallion-cd"></div>
+                        <div class="medallion-key">[R]</div>
+                        <div class="medallion-name">FRENZY SPORES</div>
+                    </div>
+                    <div id="finisherBadge" class="finisher-pill">
+                        [F] FINISHER (0%)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Modal -->
+        <div id="startOverlay" class="overlay">
+            <div class="modal-card">
+                <div class="badge-tag">45° Oblique Storybook Diorama • Planet Walnautr</div>
+                <h1 class="game-logo">PARTY CRASHER</h1>
+                <p class="lore-lead">
+                    The imposter <strong>Don Hazelnut</strong> has monopolized WALNAUTR's sacred rave religion.
+                    Descend into his hollowed-walnut cathedral as <strong>Manny, God of Party</strong>, smash his VIP bouncers and speaker altars, and reclaim the dance floor.
+                </p>
+                <div class="controls-grid">
+                    <div class="ctrl-box">
+                        <strong>Move & Elvis Dash</strong>
+                        WASD / Arrows to strut • Spacebar for invulnerable glitter slide.
+                    </div>
+                    <div class="ctrl-box">
+                        <strong>Dual Weapons (1 / 2 / Tab)</strong>
+                        Gauntlet: 3-Blade Combo + Walnut Slam (breaks shields).<br>
+                        Gunblade: Wide Saber + Piercing Revolver.
+                    </div>
+                    <div class="ctrl-box">
+                        <strong>Signet Ring Curses (Q / E / R)</strong>
+                        Q: Sonic Scream Cone • E: Endless Dance Ring • R: Frenzy Spore Cloud.
+                    </div>
+                    <div class="ctrl-box">
+                        <strong>Props & Finisher (F)</strong>
+                        Smash Bass-Core Speakers for explosions & drops. Avoid VIP Champagne Mortars.
+                    </div>
+                </div>
+                <button id="startBtn" class="cta-btn">CRASH THE PARTY</button>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameOverOverlay" class="overlay hidden">
+            <div class="modal-card">
+                <div class="badge-tag">The Rave Continues</div>
+                <h1 class="game-logo" style="font-size:40px;">PARTY PAUSED</h1>
+                <p id="finalStatsText" class="lore-lead">You crushed 0 chipmunks across 1 wave.</p>
+                <button id="restartBtn" class="cta-btn">ENCORE! PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * PARTY CRASHER — 45° Cult-of-the-Lamb-Inspired Storybook Diorama Prototype
+         * Exact 45-degree oblique projection:
+         *   FLOOR_SCALE_Y  = sin(45°) = 0.7071
+         *   SPRITE_SCALE_Y = cos(45°) = 0.7071
+         */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Exact 45-Degree Oblique Constants
+        const PITCH_RAD = Math.PI / 4; // 45 degrees
+        const FLOOR_SCALE_Y = 0.7071;  // sin(45°)
+        const SPRITE_SCALE_Y = 0.7071; // cos(45°)
+
+        // World Arena Dimensions
+        const ARENA_W = 1480;
+        const ARENA_D = 820;
+
+        function worldToScreen(wx, wy, wz = 0) {
+            const normY = wy / ARENA_D; // 0 = north altar wall, 1 = south foreground
+            const persp = 0.86 + 0.18 * normY; // Subtle 45° perspective convergence
+            const cx = ARENA_W * 0.5;
+            return {
+                x: cx + (wx - cx) * persp,
+                y: wy * FLOOR_SCALE_Y - wz * SPRITE_SCALE_Y
+            };
+        }
+
+        function screenToWorld(sx, sy) {
+            const wy = Math.max(-40, Math.min(ARENA_D + 40, sy / FLOOR_SCALE_Y));
+            const normY = wy / ARENA_D;
+            const persp = 0.86 + 0.18 * normY;
+            const cx = ARENA_W * 0.5;
+            const wx = cx + (sx - cx) / persp;
+            return { x: wx, y: wy };
+        }
+
+        // ==========================================
+        // PROCEDURAL WEB AUDIO SYNTHESIZER
+        // ==========================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (isMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'slash') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.exponentialRampToValueAtTime(95, now + 0.11);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'slam') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.exponentialRampToValueAtTime(32, now + 0.32);
+                gain.gain.setValueAtTime(0.32, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+                osc.start(now);
+                osc.stop(now + 0.34);
+            } else if (type === 'gun') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.14);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } else if (type === 'curse') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(280, now);
+                osc.frequency.exponentialRampToValueAtTime(740, now + 0.28);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'boom') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(115, now);
+                osc.frequency.exponentialRampToValueAtTime(24, now + 0.45);
+                gain.gain.setValueAtTime(0.35, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+                osc.start(now);
+                osc.stop(now + 0.46);
+            } else if (type === 'dash') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.exponentialRampToValueAtTime(190, now + 0.14);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            }
+        }
+
+        document.getElementById('muteBtn').addEventListener('click', () => {
+            isMuted = !isMuted;
+            document.getElementById('muteBtn').textContent = isMuted ? 'SFX: OFF' : 'SFX: ON';
+        });
+
+        // ==========================================
+        // GAME STATE & ENTITIES
+        // ==========================================
+        let gameState = 'MENU';
+        let wave = 1;
+        let kills = 0;
+        let score = 0;
+        let beatPulse = 0;
+        let screenShake = 0;
+        let strobeTimer = 0;
+        let waveClearTimer = 0;
+        let enemiesRemainingToSpawn = 0;
+        let spawnCooldown = 0;
+
+        const keys = {};
+        let player = {};
+        let enemies = [];
+        let props = [];
+        let projectiles = [];
+        let pickups = [];
+        let hazards = [];
+        let slashArcs = [];
+        let particles = [];
+        let floatingTexts = [];
+        let ambientMotes = [];
+
+        const camera = {
+            x: ARENA_W * 0.5,
+            y: ARENA_D * 0.42 * FLOOR_SCALE_Y,
+            zoom: 0.92,
+            baseZoom: 0.92,
+            zoomBoost: 0
+        };
+
+        function initAmbientMotes() {
+            ambientMotes = [];
+            for (let i = 0; i < 45; i++) {
+                ambientMotes.push({
+                    x: Math.random() * ARENA_W,
+                    y: Math.random() * ARENA_D,
+                    z: 20 + Math.random() * 220,
+                    size: 2 + Math.random() * 3.5,
+                    speed: 12 + Math.random() * 22,
+                    phase: Math.random() * Math.PI * 2,
+                    color: i % 3 === 0 ? '#facc15' : (i % 3 === 1 ? '#f472b6' : '#38bdf8')
+                });
+            }
+        }
+
+        function resetGame() {
+            wave = 1;
+            kills = 0;
+            score = 0;
+            enemies = [];
+            projectiles = [];
+            pickups = [];
+            hazards = [];
+            slashArcs = [];
+            particles = [];
+            floatingTexts = [];
+            initAmbientMotes();
+
+            player = {
+                x: ARENA_W * 0.5,
+                y: ARENA_D * 0.56,
+                vx: 0,
+                vy: 0,
+                hp: 100,
+                maxHp: 100,
+                hype: 25,
+                maxHype: 100,
+                weapon: 0, // 0 = Party-Monger Gauntlet, 1 = Gunblade Saber
+                comboStep: 0,
+                comboResetTimer: 0,
+                attackCooldown: 0,
+                secondaryCooldown: 0,
+                swingTimer: 0,
+                dashTimer: 0,
+                dashCooldown: 0,
+                invulnTimer: 0,
+                hitFlash: 0,
+                aimAngle: 0,
+                facing: 1,
+                walkCycle: 0,
+                squashX: 1,
+                squashY: 1,
+                curses: {
+                    sonic: { cd: 0, maxCd: 5.5 },
+                    dance: { cd: 0, maxCd: 8.0 },
+                    frenzy: { cd: 0, maxCd: 9.5 }
+                },
+                finisherTimer: 0,
+                finisherTargets: []
+            };
+
+            spawnArenaProps();
+            switchWeapon(0);
+            updateHUD();
+        }
+
+        function spawnArenaProps() {
+            props = [
+                // 4 Destructible Bass-Core Speaker Stacks
+                { id: 1, type: 'speaker', x: 310, y: 210, hp: 110, maxHp: 110, radius: 36, hitFlash: 0, pulsePhase: 0 },
+                { id: 2, type: 'speaker', x: ARENA_W - 310, y: 210, hp: 110, maxHp: 110, radius: 36, hitFlash: 0, pulsePhase: 1.5 },
+                { id: 3, type: 'speaker', x: 270, y: 610, hp: 110, maxHp: 110, radius: 36, hitFlash: 0, pulsePhase: 3.0 },
+                { id: 4, type: 'speaker', x: ARENA_W - 270, y: 610, hp: 110, maxHp: 110, radius: 36, hitFlash: 0, pulsePhase: 4.5 },
+                // 2 VIP Champagne Mortars on Flanks
+                { id: 5, type: 'mortar', x: 165, y: 410, hp: 150, maxHp: 150, radius: 32, hitFlash: 0, fireTimer: 3.2 },
+                { id: 6, type: 'mortar', x: ARENA_W - 165, y: 410, hp: 150, maxHp: 150, radius: 32, hitFlash: 0, fireTimer: 5.0 }
+            ];
+        }
+
+        function startWave(w) {
+            wave = w;
+            enemiesRemainingToSpawn = 5 + w * 3;
+            spawnCooldown = 0.5;
+            addFloatingText(ARENA_W * 0.5, ARENA_D * 0.38, `WAVE ${wave}!`, '#facc15', 1.45);
+            if (props.length < 2 && w % 2 === 1) {
+                spawnArenaProps();
+            }
+        }
+
+        function spawnEnemy(forceBoss = false) {
+            const side = Math.floor(Math.random() * 3);
+            let ex, ey;
+            if (side === 0) {
+                ex = 110;
+                ey = 150 + Math.random() * (ARENA_D - 260);
+            } else if (side === 1) {
+                ex = ARENA_W - 110;
+                ey = 150 + Math.random() * (ARENA_D - 260);
+            } else {
+                ex = 220 + Math.random() * (ARENA_W - 440);
+                ey = 105;
+            }
+
+            let type = 'melee';
+            const roll = Math.random();
+            if (forceBoss) {
+                type = 'boss';
+            } else if (wave >= 2 && roll < 0.28) {
+                type = 'shield';
+            } else if (roll > 0.68) {
+                type = 'ranged';
+            }
+
+            const isBoss = type === 'boss';
+            const maxHp = isBoss ? (220 + wave * 45) : (type === 'shield' ? 75 : (type === 'ranged' ? 42 : 50));
+
+            enemies.push({
+                type,
+                isBoss,
+                x: ex,
+                y: ey,
+                vx: 0,
+                vy: 0,
+                hp: maxHp,
+                maxHp,
+                shieldHp: (type === 'shield' || isBoss) ? (isBoss ? 90 : 55) : 0,
+                speed: isBoss ? 125 : (type === 'melee' ? 165 : (type === 'shield' ? 115 : 105)),
+                radius: isBoss ? 30 : 21,
+                facing: 1,
+                aimAngle: 0,
+                attackCd: 1.0 + Math.random(),
+                telegraphTimer: 0,
+                hitFlash: 0,
+                status: 'normal', // 'normal' | 'dancing' | 'frenzy' | 'stunned'
+                statusTimer: 0,
+                animPhase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // ==========================================
+        // COMBAT & ABILITIES
+        // ==========================================
+        function switchWeapon(idx) {
+            player.weapon = idx;
+            document.getElementById('wep0Card').classList.toggle('active', idx === 0);
+            document.getElementById('wep1Card').classList.toggle('active', idx === 1);
+            addFloatingText(player.x, player.y - 20, idx === 0 ? 'PARTY-MONGER!' : 'GUNBLADE SABER!', '#fff7e6', 0.95);
+        }
+
+        function performDash() {
+            if (player.dashCooldown > 0 || player.dashTimer > 0) return;
+            let dx = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
+            let dy = (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0);
+            if (dx === 0 && dy === 0) {
+                dx = Math.cos(player.aimAngle);
+                dy = Math.sin(player.aimAngle);
+            } else {
+                const len = Math.hypot(dx, dy);
+                dx /= len;
+                dy /= len;
+            }
+            player.vx = dx * 690;
+            player.vy = dy * 690;
+            player.dashTimer = 0.19;
+            player.dashCooldown = 0.65;
+            player.invulnTimer = 0.26;
+            player.squashX = 1.35;
+            player.squashY = 0.72;
+            playSound('dash');
+            spawnBurst(player.x, player.y, '#facc15', 12, 160);
+        }
+
+        function performPrimaryAttack() {
+            if (player.attackCooldown > 0 || player.finisherTimer > 0) return;
+
+            if (player.weapon === 0) {
+                // THE PARTY-MONGER: 3-Blade Slash Combo
+                player.comboStep = (player.comboStep % 3) + 1;
+                player.comboResetTimer = 0.95;
+                player.attackCooldown = player.comboStep === 3 ? 0.34 : 0.21;
+                player.swingTimer = 0.18;
+                player.squashX = 1.24;
+                player.squashY = 0.82;
+
+                const isFinisherHit = player.comboStep === 3;
+                const range = isFinisherHit ? 148 : 118;
+                const dmg = isFinisherHit ? 36 : 22;
+                const spread = isFinisherHit ? 2.3 : 1.65;
+
+                // Forward lunge
+                player.vx += Math.cos(player.aimAngle) * (isFinisherHit ? 260 : 140);
+                player.vy += Math.sin(player.aimAngle) * (isFinisherHit ? 260 : 140);
+
+                slashArcs.push({
+                    x: player.x,
+                    y: player.y,
+                    angle: player.aimAngle,
+                    radius: range,
+                    spread,
+                    color: isFinisherHit ? '#facc15' : '#f43f5e',
+                    width: isFinisherHit ? 22 : 14,
+                    life: 0.16,
+                    maxLife: 0.16
+                });
+
+                playSound('slash');
+                screenShake = Math.max(screenShake, isFinisherHit ? 8 : 4);
+                hitConeTargets(player.x, player.y, player.aimAngle, range, spread * 0.55, dmg, false);
+            } else {
+                // GUNBLADE SABER: Wide Plasma-Steel Slash
+                player.attackCooldown = 0.26;
+                player.swingTimer = 0.2;
+                player.squashX = 1.26;
+                player.squashY = 0.8;
+                player.vx += Math.cos(player.aimAngle) * 170;
+                player.vy += Math.sin(player.aimAngle) * 170;
+
+                slashArcs.push({
+                    x: player.x,
+                    y: player.y,
+                    angle: player.aimAngle,
+                    radius: 155,
+                    spread: 2.25,
+                    color: '#38bdf8',
+                    width: 18,
+                    life: 0.18,
+                    maxLife: 0.18
+                });
+
+                playSound('slash');
+                screenShake = Math.max(screenShake, 5);
+                hitConeTargets(player.x, player.y, player.aimAngle, 155, 1.15, 29, false);
+            }
+        }
+
+        function performSecondaryAttack() {
+            if (player.secondaryCooldown > 0 || player.finisherTimer > 0) return;
+
+            if (player.weapon === 0) {
+                // PALMAR WALNUT SLAM (Breaks Bouncer Shields & Detonates Speakers)
+                player.secondaryCooldown = 0.72;
+                player.swingTimer = 0.25;
+                player.squashX = 0.76;
+                player.squashY = 1.32;
+
+                const slamX = player.x + Math.cos(player.aimAngle) * 78;
+                const slamY = player.y + Math.sin(player.aimAngle) * 78;
+
+                hazards.push({
+                    type: 'shockwave',
+                    x: slamX,
+                    y: slamY,
+                    maxRadius: 155,
+                    color: '#facc15',
+                    life: 0.34,
+                    maxLife: 0.34
+                });
+
+                playSound('slam');
+                screenShake = Math.max(screenShake, 14);
+                camera.zoomBoost = 0.04;
+                spawnBurst(slamX, slamY, '#facc15', 22, 260);
+                addFloatingText(slamX, slamY - 25, 'WALNUT SLAM!', '#facc15', 1.1);
+
+                hitCircleTargets(slamX, slamY, 155, 44, true);
+            } else {
+                // INBUILT REVOLVER SHOT (Piercing Golden Bullet + Ejecting Brass Casing)
+                player.secondaryCooldown = 0.38;
+                player.swingTimer = 0.14;
+                player.vx -= Math.cos(player.aimAngle) * 110;
+                player.vy -= Math.sin(player.aimAngle) * 110;
+
+                const muzzleX = player.x + Math.cos(player.aimAngle) * 44;
+                const muzzleY = player.y + Math.sin(player.aimAngle) * 44;
+
+                projectiles.push({
+                    owner: 'player',
+                    x: muzzleX,
+                    y: muzzleY,
+                    vx: Math.cos(player.aimAngle) * 980,
+                    vy: Math.sin(player.aimAngle) * 980,
+                    radius: 7,
+                    damage: 42,
+                    pierce: 3,
+                    breaksShield: true,
+                    color: '#facc15',
+                    life: 1.1
+                });
+
+                // Brass shell casing particle
+                particles.push({
+                    x: player.x,
+                    y: player.y,
+                    z: 45,
+                    vx: -Math.sin(player.aimAngle) * 95 + (Math.random() - 0.5) * 40,
+                    vy: Math.cos(player.aimAngle) * 95,
+                    vz: 140,
+                    gravity: 520,
+                    size: 3.5,
+                    color: '#fbbf24',
+                    life: 0.55,
+                    maxLife: 0.55
+                });
+
+                playSound('gun');
+                screenShake = Math.max(screenShake, 7);
+                spawnBurst(muzzleX, muzzleY, '#fef08a', 8, 180);
+            }
+        }
+
+        function castRingCurse(type) {
+            const curse = player.curses[type];
+            if (!curse || curse.cd > 0 || player.finisherTimer > 0) return;
+
+            curse.cd = curse.maxCd;
+            playSound('curse');
+            player.squashX = 0.84;
+            player.squashY = 1.24;
+
+            if (type === 'sonic') {
+                // Q: SONIC SCREAM BLAST (Directional Soundwave Cone)
+                const range = 290;
+                const halfAngle = 0.58;
+                for (let i = 1; i <= 3; i++) {
+                    slashArcs.push({
+                        x: player.x,
+                        y: player.y,
+                        angle: player.aimAngle,
+                        radius: range * (i / 3),
+                        spread: halfAngle * 2,
+                        color: i % 2 === 0 ? '#facc15' : '#c084fc',
+                        width: 12,
+                        life: 0.32,
+                        maxLife: 0.32
+                    });
+                }
+                screenShake = Math.max(screenShake, 11);
+                addFloatingText(player.x, player.y - 45, 'SONIC SCREAM!', '#e879f9', 1.15);
+
+                enemies.forEach(e => {
+                    const dx = e.x - player.x;
+                    const dy = e.y - player.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist <= range) {
+                        const diff = normalizeAngle(Math.atan2(dy, dx) - player.aimAngle);
+                        if (Math.abs(diff) <= halfAngle) {
+                            damageEnemy(e, 34, true);
+                            e.status = 'stunned';
+                            e.statusTimer = 1.8;
+                            e.vx += (dx / (dist || 1)) * 420;
+                            e.vy += (dy / (dist || 1)) * 420;
+                        }
+                    }
+                });
+            } else if (type === 'dance') {
+                // E: ENDLESS DANCE CURSE (AoE Disco Spotlight Ring)
+                const cx = player.x + Math.cos(player.aimAngle) * 140;
+                const cy = player.y + Math.sin(player.aimAngle) * 140;
+                hazards.push({
+                    type: 'dance_zone',
+                    x: cx,
+                    y: cy,
+                    radius: 165,
+                    tickTimer: 0.4,
+                    life: 4.5,
+                    maxLife: 4.5
+                });
+                addFloatingText(cx, cy - 30, 'ENDLESS DANCE CURSE!', '#f472b6', 1.15);
+            } else if (type === 'frenzy') {
+                // R: HALLUCINOGENIC FRENZY (Neon-Magenta Spore Cloud)
+                const cx = player.x + Math.cos(player.aimAngle) * 150;
+                const cy = player.y + Math.sin(player.aimAngle) * 150;
+                hazards.push({
+                    type: 'frenzy_zone',
+                    x: cx,
+                    y: cy,
+                    radius: 175,
+                    life: 4.2,
+                    maxLife: 4.2
+                });
+                addFloatingText(cx, cy - 30, 'HALLUCINOGENIC FRENZY!', '#c084fc', 1.15);
+            }
+        }
+
+        function triggerFinisher() {
+            if (player.hype < player.maxHype || player.finisherTimer > 0) return;
+            player.hype = 0;
+            player.finisherTimer = 1.25;
+            player.invulnTimer = 1.5;
+            strobeTimer = 1.1;
+            camera.zoomBoost = 0.16;
+            playSound('slam');
+            addFloatingText(player.x, player.y - 55, 'PARTY CRASHER FINISHER!', '#facc15', 1.45);
+        }
+
+        function normalizeAngle(a) {
+            while (a > Math.PI) a -= Math.PI * 2;
+            while (a < -Math.PI) a += Math.PI * 2;
+            return a;
+        }
+
+        function hitConeTargets(ox, oy, angle, range, halfSpread, dmg, breaksShield) {
+            enemies.forEach(e => {
+                const dx = e.x - ox;
+                const dy = e.y - oy;
+                const dist = Math.hypot(dx, dy);
+                if (dist <= range + e.radius) {
+                    const diff = normalizeAngle(Math.atan2(dy, dx) - angle);
+                    if (Math.abs(diff) <= halfSpread) {
+                        damageEnemy(e, dmg, breaksShield);
+                        e.vx += (dx / (dist || 1)) * 220;
+                        e.vy += (dy / (dist || 1)) * 220;
+                    }
+                }
+            });
+
+            props.forEach(pr => {
+                const dx = pr.x - ox;
+                const dy = pr.y - oy;
+                const dist = Math.hypot(dx, dy);
+                if (dist <= range + pr.radius) {
+                    const diff = normalizeAngle(Math.atan2(dy, dx) - angle);
+                    if (Math.abs(diff) <= halfSpread) {
+                        damageProp(pr, dmg);
+                    }
+                }
+            });
+        }
+
+        function hitCircleTargets(cx, cy, radius, dmg, breaksShield) {
+            enemies.forEach(e => {
+                const dx = e.x - cx;
+                const dy = e.y - cy;
+                const dist = Math.hypot(dx, dy);
+                if (dist <= radius + e.radius) {
+                    damageEnemy(e, dmg, breaksShield);
+                    e.vx += (dx / (dist || 1)) * 340;
+                    e.vy += (dy / (dist || 1)) * 340;
+                }
+            });
+
+            props.forEach(pr => {
+                const dist = Math.hypot(pr.x - cx, pr.y - cy);
+                if (dist <= radius + pr.radius) {
+                    damageProp(pr, dmg * 1.4);
+                }
+            });
+        }
+
+        function damageEnemy(e, dmg, breaksShield) {
+            e.hitFlash = 0.11;
+            if (e.shieldHp > 0) {
+                if (breaksShield) {
+                    e.shieldHp = 0;
+                    spawnBurst(e.x, e.y, '#facc15', 16, 220);
+                    addFloatingText(e.x, e.y - 35, 'SHIELD SHATTERED!', '#facc15', 1.0);
+                    dmg *= 0.8;
+                } else {
+                    e.shieldHp -= dmg * 0.5;
+                    spawnBurst(e.x, e.y, '#eab308', 6, 120);
+                    addFloatingText(e.x, e.y - 30, 'BLOCKED!', '#eab308', 0.85);
+                    if (e.shieldHp <= 0) {
+                        e.shieldHp = 0;
+                        addFloatingText(e.x, e.y - 42, 'SHIELD BROKEN!', '#facc15', 1.0);
+                    }
+                    return;
+                }
+            }
+
+            e.hp -= dmg;
+            spawnBurst(e.x, e.y, '#f43f5e', 8, 170);
+            addFloatingText(e.x, e.y - 26, `-${Math.round(dmg)}`, '#fff7e6', 0.9);
+            player.hype = Math.min(player.maxHype, player.hype + 4.5);
+
+            if (e.hp <= 0) {
+                kills++;
+                score += e.isBoss ? 500 : 100;
+                player.hype = Math.min(player.maxHype, player.hype + (e.isBoss ? 30 : 9));
+                spawnBurst(e.x, e.y, '#facc15', e.isBoss ? 32 : 14, 240);
+                if (Math.random() < 0.28 || e.isBoss) {
+                    pickups.push({
+                        x: e.x,
+                        y: e.y,
+                        type: player.hp < player.maxHp * 0.65 ? 'hp' : 'hype',
+                        life: 14
+                    });
+                }
+            }
+        }
+
+        function damageProp(pr, dmg) {
+            pr.hp -= dmg;
+            pr.hitFlash = 0.12;
+            spawnBurst(pr.x, pr.y, '#d97706', 8, 160);
+
+            if (pr.hp <= 0) {
+                playSound('boom');
+                screenShake = Math.max(screenShake, 18);
+                strobeTimer = Math.max(strobeTimer, 0.25);
+
+                if (pr.type === 'speaker') {
+                    // Massive Bass Explosion + Drops
+                    hazards.push({
+                        type: 'shockwave',
+                        x: pr.x,
+                        y: pr.y,
+                        maxRadius: 230,
+                        color: '#38bdf8',
+                        life: 0.45,
+                        maxLife: 0.45
+                    });
+                    addFloatingText(pr.x, pr.y - 35, 'BASS DETONATION!', '#38bdf8', 1.25);
+                    spawnBurst(pr.x, pr.y, '#38bdf8', 28, 300);
+
+                    enemies.forEach(e => {
+                        const d = Math.hypot(e.x - pr.x, e.y - pr.y);
+                        if (d <= 230) {
+                            damageEnemy(e, 65, true);
+                        }
+                    });
+
+                    pickups.push({ x: pr.x - 18, y: pr.y, type: 'hp', life: 16 });
+                    pickups.push({ x: pr.x + 18, y: pr.y, type: 'hype', life: 16 });
+                } else {
+                    addFloatingText(pr.x, pr.y - 30, 'MORTAR SMASHED!', '#facc15', 1.1);
+                    spawnBurst(pr.x, pr.y, '#facc15', 22, 250);
+                    pickups.push({ x: pr.x, y: pr.y, type: 'hype', life: 16 });
+                }
+            }
+        }
+
+        function damagePlayer(amt) {
+            if (player.invulnTimer > 0 || player.finisherTimer > 0) return;
+            player.hp = Math.max(0, player.hp - amt);
+            player.invulnTimer = 0.65;
+            player.hitFlash = 0.16;
+            screenShake = Math.max(screenShake, 10);
+            addFloatingText(player.x, player.y - 35, `-${amt}`, '#ef4444', 1.1);
+
+            if (player.hp <= 0) {
+                gameState = 'GAMEOVER';
+                document.getElementById('finalStatsText').textContent =
+                    `Manny crushed ${kills} chipmunks and reached Wave ${wave} (Score: ${score}).`;
+                document.getElementById('gameOverOverlay').classList.remove('hidden');
+            }
+        }
+
+        function spawnBurst(x, y, color, count, speed) {
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const s = (0.3 + Math.random() * 0.7) * speed;
+                particles.push({
+                    x,
+                    y,
+                    z: 24 + Math.random() * 24,
+                    vx: Math.cos(a) * s,
+                    vy: Math.sin(a) * s,
+                    vz: 60 + Math.random() * 120,
+                    gravity: 340,
+                    size: 2.5 + Math.random() * 3.5,
+                    color,
+                    life: 0.35 + Math.random() * 0.25,
+                    maxLife: 0.6
+                });
+            }
+        }
+
+        function addFloatingText(x, y, text, color, scale = 1.0) {
+            floatingTexts.push({
+                x,
+                y,
+                z: 52,
+                text,
+                color,
+                scale,
+                life: 0.85,
+                maxLife: 0.85
+            });
+        }
+
+        // ==========================================
+        // MAIN UPDATE LOOP
+        // ==========================================
+        function update(dt) {
+            beatPulse += dt * 4.2;
+            if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 38);
+            if (strobeTimer > 0) strobeTimer = Math.max(0, strobeTimer - dt);
+            if (camera.zoomBoost > 0) camera.zoomBoost = Math.max(0, camera.zoomBoost - dt * 0.28);
+
+            // Ambient golden dust motes
+            ambientMotes.forEach(m => {
+                m.phase += dt * 1.6;
+                m.y += Math.sin(m.phase) * 8 * dt;
+                m.x += Math.cos(m.phase * 0.7) * 10 * dt;
+            });
+
+            if (gameState !== 'PLAYING') return;
+
+            // Player Timers & Spring Recovery
+            player.attackCooldown = Math.max(0, player.attackCooldown - dt);
+            player.secondaryCooldown = Math.max(0, player.secondaryCooldown - dt);
+            player.swingTimer = Math.max(0, player.swingTimer - dt);
+            player.dashTimer = Math.max(0, player.dashTimer - dt);
+            player.dashCooldown = Math.max(0, player.dashCooldown - dt);
+            player.invulnTimer = Math.max(0, player.invulnTimer - dt);
+            player.hitFlash = Math.max(0, player.hitFlash - dt);
+            player.squashX += (1 - player.squashX) * Math.min(1, dt * 14);
+            player.squashY += (1 - player.squashY) * Math.min(1, dt * 14);
+
+            if (player.comboResetTimer > 0) {
+                player.comboResetTimer -= dt;
+                if (player.comboResetTimer <= 0) player.comboStep = 0;
+            }
+
+            Object.values(player.curses).forEach(c => {
+                if (c.cd > 0) c.cd = Math.max(0, c.cd - dt);
+            });
+
+            // Finisher Multi-Strike Teleport Beatdown
+            if (player.finisherTimer > 0) {
+                player.finisherTimer -= dt;
+                if (Math.random() < dt * 16 && enemies.length > 0) {
+                    const target = enemies[Math.floor(Math.random() * enemies.length)];
+                    player.x = target.x + (Math.random() - 0.5) * 48;
+                    player.y = target.y + (Math.random() - 0.5) * 48;
+                    slashArcs.push({
+                        x: target.x,
+                        y: target.y,
+                        angle: Math.random() * Math.PI * 2,
+                        radius: 95,
+                        spread: 2.5,
+                        color: '#facc15',
+                        width: 18,
+                        life: 0.16,
+                        maxLife: 0.16
+                    });
+                    damageEnemy(target, 32, true);
+                    playSound('slash');
+                    screenShake = 12;
+                }
+                if (player.finisherTimer <= 0) {
+                    hazards.push({
+                        type: 'shockwave',
+                        x: player.x,
+                        y: player.y,
+                        maxRadius: 340,
+                        color: '#facc15',
+                        life: 0.45,
+                        maxLife: 0.45
+                    });
+                    hitCircleTargets(player.x, player.y, 340, 80, true);
+                    playSound('boom');
+                    screenShake = 22;
+                }
+            } else {
+                // Player Movement
+                let mx = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
+                let my = (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0);
+                if (mx !== 0 || my !== 0) {
+                    const len = Math.hypot(mx, my);
+                    mx /= len;
+                    my /= len;
+                    player.walkCycle += dt * 13;
+                }
+
+                if (player.dashTimer <= 0) {
+                    const moveSpeed = 295;
+                    player.vx += (mx * moveSpeed - player.vx) * Math.min(1, dt * 14);
+                    player.vy += (my * moveSpeed - player.vy) * Math.min(1, dt * 14);
+                }
+
+                player.x += player.vx * dt;
+                player.y += player.vy * dt;
+            }
+
+            // Clamp Player to Arena Bounds
+            player.x = Math.max(70, Math.min(ARENA_W - 70, player.x));
+            player.y = Math.max(95, Math.min(ARENA_D - 45, player.y));
+
+            // Smooth 45° Camera Tracking
+            const pScr = worldToScreen(player.x, player.y, 30);
+            const targetCamX = ARENA_W * 0.5 + (pScr.x - ARENA_W * 0.5) * 0.45;
+            const targetCamY = (ARENA_D * 0.44 * FLOOR_SCALE_Y) + (pScr.y - ARENA_D * 0.44 * FLOOR_SCALE_Y) * 0.45;
+            camera.x += (targetCamX - camera.x) * Math.min(1, dt * 7);
+            camera.y += (targetCamY - camera.y) * Math.min(1, dt * 7);
+            camera.zoom = camera.baseZoom + camera.zoomBoost;
+
+            // Wave Spawner
+            if (enemiesRemainingToSpawn > 0) {
+                spawnCooldown -= dt;
+                if (spawnCooldown <= 0) {
+                    const isBoss = enemiesRemainingToSpawn === 1 && wave % 2 === 0;
+                    spawnEnemy(isBoss);
+                    enemiesRemainingToSpawn--;
+                    spawnCooldown = Math.max(0.45, 1.35 - wave * 0.08);
+                }
+            } else if (enemies.length === 0) {
+                waveClearTimer += dt;
+                if (waveClearTimer >= 1.4) {
+                    waveClearTimer = 0;
+                    startWave(wave + 1);
+                }
+            }
+
+            // Update Props (VIP Champagne Mortars)
+            props.forEach(pr => {
+                if (pr.hitFlash > 0) pr.hitFlash = Math.max(0, pr.hitFlash - dt);
+                if (pr.type === 'mortar') {
+                    pr.fireTimer -= dt;
+                    if (pr.fireTimer <= 0) {
+                        pr.fireTimer = 4.6;
+                        const tx = Math.max(160, Math.min(ARENA_W - 160, player.x + (Math.random() - 0.5) * 200));
+                        const ty = Math.max(150, Math.min(ARENA_D - 110, player.y + (Math.random() - 0.5) * 160));
+                        hazards.push({
+                            type: 'mortar_target',
+                            x: tx,
+                            y: ty,
+                            radius: 82,
+                            life: 1.45,
+                            maxLife: 1.45
+                        });
+                    }
+                }
+            });
+            props = props.filter(pr => pr.hp > 0);
+
+            // Update Enemies
+            enemies.forEach(e => {
+                e.animPhase += dt * 10;
+                if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
+
+                if (e.statusTimer > 0) {
+                    e.statusTimer -= dt;
+                    if (e.statusTimer <= 0) e.status = 'normal';
+                }
+
+                // Apply velocity damping
+                e.x += e.vx * dt;
+                e.y += e.vy * dt;
+                e.vx *= Math.pow(0.04, dt);
+                e.vy *= Math.pow(0.04, dt);
+
+                if (e.status === 'dancing' || e.status === 'stunned') {
+                    return;
+                }
+
+                // Target either another enemy (if frenzied) or Manny
+                let targetX = player.x;
+                let targetY = player.y;
+                let targetEnemy = null;
+
+                if (e.status === 'frenzy' && enemies.length > 1) {
+                    let bestDist = Infinity;
+                    enemies.forEach(other => {
+                        if (other !== e) {
+                            const d = Math.hypot(other.x - e.x, other.y - e.y);
+                            if (d < bestDist) {
+                                bestDist = d;
+                                targetEnemy = other;
+                                targetX = other.x;
+                                targetY = other.y;
+                            }
+                        }
+                    });
+                }
+
+                const dx = targetX - e.x;
+                const dy = targetY - e.y;
+                const dist = Math.hypot(dx, dy) || 1;
+                e.aimAngle = Math.atan2(dy, dx);
+                e.facing = dx >= 0 ? 1 : -1;
+
+                if (e.type === 'ranged' && !targetEnemy) {
+                    const preferredDist = 340;
+                    if (dist > preferredDist + 40) {
+                        e.x += (dx / dist) * e.speed * dt;
+                        e.y += (dy / dist) * e.speed * dt;
+                    } else if (dist < preferredDist - 50) {
+                        e.x -= (dx / dist) * e.speed * 0.8 * dt;
+                        e.y -= (dy / dist) * e.speed * 0.8 * dt;
+                    }
+
+                    e.attackCd -= dt;
+                    if (e.attackCd <= 0.45 && e.attackCd > 0) {
+                        e.telegraphTimer = e.attackCd;
+                    } else {
+                        e.telegraphTimer = 0;
+                    }
+
+                    if (e.attackCd <= 0) {
+                        e.attackCd = 2.3;
+                        projectiles.push({
+                            owner: 'enemy',
+                            x: e.x,
+                            y: e.y,
+                            vx: (dx / dist) * 440,
+                            vy: (dy / dist) * 440,
+                            radius: 7,
+                            damage: 12,
+                            pierce: 1,
+                            color: '#f43f5e',
+                            life: 2.2
+                        });
+                    }
+                } else {
+                    if (dist > e.radius + 26) {
+                        e.x += (dx / dist) * e.speed * dt;
+                        e.y += (dy / dist) * e.speed * dt;
+                    } else {
+                        e.attackCd -= dt;
+                        if (e.attackCd <= 0) {
+                            e.attackCd = 1.1;
+                            if (targetEnemy) {
+                                damageEnemy(targetEnemy, 18, false);
+                            } else {
+                                damagePlayer(e.isBoss ? 18 : 10);
+                            }
+                        }
+                    }
+                }
+
+                e.x = Math.max(70, Math.min(ARENA_W - 70, e.x));
+                e.y = Math.max(95, Math.min(ARENA_D - 45, e.y));
+            });
+            enemies = enemies.filter(e => e.hp > 0);
+
+            // Update Projectiles
+            projectiles.forEach(pr => {
+                pr.x += pr.vx * dt;
+                pr.y += pr.vy * dt;
+                pr.life -= dt;
+
+                if (pr.owner === 'player') {
+                    enemies.forEach(e => {
+                        if (pr.life > 0 && Math.hypot(e.x - pr.x, e.y - pr.y) <= e.radius + pr.radius) {
+                            damageEnemy(e, pr.damage, pr.breaksShield);
+                            pr.pierce--;
+                            if (pr.pierce <= 0) pr.life = 0;
+                        }
+                    });
+                    props.forEach(prop => {
+                        if (pr.life > 0 && Math.hypot(prop.x - pr.x, prop.y - pr.y) <= prop.radius + pr.radius) {
+                            damageProp(prop, pr.damage);
+                            pr.life = 0;
+                        }
+                    });
+                } else {
+                    if (Math.hypot(player.x - pr.x, player.y - pr.y) <= 22 + pr.radius) {
+                        damagePlayer(pr.damage);
+                        pr.life = 0;
+                    }
+                }
+            });
+            projectiles = projectiles.filter(pr => pr.life > 0 && pr.x > 0 && pr.x < ARENA_W && pr.y > 0 && pr.y < ARENA_D);
+
+            // Update Hazards (Dance Rings, Frenzy Clouds, Champagne Mortars)
+            hazards.forEach(h => {
+                h.life -= dt;
+                if (h.type === 'dance_zone') {
+                    h.tickTimer -= dt;
+                    const doTick = h.tickTimer <= 0;
+                    if (doTick) h.tickTimer = 0.55;
+                    enemies.forEach(e => {
+                        if (Math.hypot(e.x - h.x, e.y - h.y) <= h.radius) {
+                            e.status = 'dancing';
+                            e.statusTimer = 0.7;
+                            if (doTick) damageEnemy(e, 11, false);
+                        }
+                    });
+                } else if (h.type === 'frenzy_zone') {
+                    enemies.forEach(e => {
+                        if (Math.hypot(e.x - h.x, e.y - h.y) <= h.radius) {
+                            e.status = 'frenzy';
+                            e.statusTimer = 3.2;
+                        }
+                    });
+                } else if (h.type === 'mortar_target' && h.life <= 0) {
+                    playSound('boom');
+                    screenShake = Math.max(screenShake, 12);
+                    spawnBurst(h.x, h.y, '#fb7185', 22, 240);
+                    hazards.push({
+                        type: 'shockwave',
+                        x: h.x,
+                        y: h.y,
+                        maxRadius: h.radius,
+                        color: '#fb7185',
+                        life: 0.3,
+                        maxLife: 0.3
+                    });
+                    if (Math.hypot(player.x - h.x, player.y - h.y) <= h.radius) {
+                        damagePlayer(18);
+                    }
+                    enemies.forEach(e => {
+                        if (Math.hypot(e.x - h.x, e.y - h.y) <= h.radius) {
+                            damageEnemy(e, 30, false);
+                        }
+                    });
+                }
+            });
+            hazards = hazards.filter(h => h.life > 0);
+
+            // Update Pickups
+            pickups.forEach(pk => {
+                pk.life -= dt;
+                if (Math.hypot(player.x - pk.x, player.y - pk.y) <= 44) {
+                    if (pk.type === 'hp') {
+                        player.hp = Math.min(player.maxHp, player.hp + 25);
+                        addFloatingText(player.x, player.y - 35, '+25 HP', '#fb7185', 1.0);
+                    } else {
+                        player.hype = Math.min(player.maxHype, player.hype + 25);
+                        addFloatingText(player.x, player.y - 35, '+25 HYPE', '#facc15', 1.0);
+                    }
+                    pk.life = 0;
+                }
+            });
+            pickups = pickups.filter(pk => pk.life > 0);
+
+            // Update Visual Effects
+            slashArcs.forEach(sa => sa.life -= dt);
+            slashArcs = slashArcs.filter(sa => sa.life > 0);
+
+            particles.forEach(pt => {
+                pt.x += pt.vx * dt;
+                pt.y += pt.vy * dt;
+                pt.z = Math.max(0, pt.z + pt.vz * dt);
+                pt.vz -= pt.gravity * dt;
+                pt.life -= dt;
+            });
+            particles = particles.filter(pt => pt.life > 0);
+
+            floatingTexts.forEach(ft => {
+                ft.z += 38 * dt;
+                ft.life -= dt;
+            });
+            floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+
+            updateHUD();
+        }
+
+        function updateHUD() {
+            document.getElementById('hpBar').style.width = `${(player.hp / player.maxHp) * 100}%`;
+            const hypePct = Math.round((player.hype / player.maxHype) * 100);
+            document.getElementById('hypeBar').style.width = `${hypePct}%`;
+            document.getElementById('hypeTrack').classList.toggle('hype-ready', hypePct >= 100);
+
+            const finBadge = document.getElementById('finisherBadge');
+            if (hypePct >= 100) {
+                finBadge.textContent = '[F] PARTY CRASHER READY!';
+                finBadge.classList.add('ready');
+            } else {
+                finBadge.textContent = `[F] FINISHER (${hypePct}%)`;
+                finBadge.classList.remove('ready');
+            }
+
+            document.getElementById('cdSonic').style.height = `${(player.curses.sonic.cd / player.curses.sonic.maxCd) * 100}%`;
+            document.getElementById('cdDance').style.height = `${(player.curses.dance.cd / player.curses.dance.maxCd) * 100}%`;
+            document.getElementById('cdFrenzy').style.height = `${(player.curses.frenzy.cd / player.curses.frenzy.maxCd) * 100}%`;
+
+            document.getElementById('waveLabel').textContent = `WAVE ${wave} • WALNAUTR CATHEDRAL`;
+            document.getElementById('scoreLabel').textContent = `SLAIN: ${kills} • SCORE: ${score} • 45° STORYBOOK DIORAMA`;
+        }
+
+        // ==========================================
+        // 45° STORYBOOK DIORAMA RENDERING
+        // ==========================================
+        function render() {
+            // Deep Velvet Night Sky Backdrop
+            const bgGrad = ctx.createRadialGradient(canvas.width * 0.5, canvas.height * 0.35, 60, canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.85);
+            bgGrad.addColorStop(0, '#29113b');
+            bgGrad.addColorStop(0.55, '#140721');
+            bgGrad.addColorStop(1, '#07020c');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (strobeTimer > 0 && Math.floor(strobeTimer * 24) % 2 === 0) {
+                ctx.fillStyle = 'rgba(250, 204, 21, 0.14)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            ctx.save();
+            const sx = (Math.random() - 0.5) * screenShake;
+            const sy = (Math.random() - 0.5) * screenShake;
+            ctx.translate(canvas.width * 0.5 + sx, canvas.height * 0.54 + sy);
+            ctx.scale(camera.zoom, camera.zoom);
+            ctx.translate(-camera.x, -camera.y);
+
+            // 1. Curved Walnut Cathedral Backdrop, Stained-Glass Disco Rose Windows & Don Hazelnut Altar
+            drawWalnutCathedralBackdrop();
+
+            // 2. 45-Degree Polished Walnut Dance Floor & Sacred Party Sigil
+            draw45DegreeDanceFloor();
+
+            // 3. Floor Hazards, Slash Arcs, and Sniper Telegraphs
+            drawFloorHazards();
+            drawSlashArcs();
+            drawRangedTelegraphs();
+
+            // 4. Depth-Sorted 45° Storybook Cutout Entities (Props, Pickups, Enemies, Manny)
+            const renderList = [];
+            props.forEach(pr => renderList.push({ y: pr.y, fn: () => drawPropCutout(pr) }));
+            pickups.forEach(pk => renderList.push({ y: pk.y, fn: () => drawPickupCutout(pk) }));
+            enemies.forEach(e => renderList.push({ y: e.y, fn: () => drawEnemyCutout(e) }));
+            renderList.push({ y: player.y, fn: () => drawMannyCutout(player) });
+            renderList.sort((a, b) => a.y - b.y);
+            renderList.forEach(item => item.fn());
+
+            // 5. Projectiles, Floating Motes, Particles & Comic Popups
+            projectiles.forEach(drawProjectile);
+            drawAmbientMotes();
+            drawParticlesAndPopups();
+
+            ctx.restore();
+
+            // 6. Cult-of-the-Lamb Style Foreground Diorama Framing (Cracked Walnut Halves & Velvet Ropes)
+            drawForegroundDioramaFrame();
+        }
+
+        function drawWalnutCathedralBackdrop() {
+            const tl = worldToScreen(0, 0, 0);
+            const tr = worldToScreen(ARENA_W, 0, 0);
+            const midX = ARENA_W * 0.5;
+            const archHeight = 250;
+
+            // Curved Hollowed-Walnut Shell Cathedral Arch
+            const shellGrad = ctx.createLinearGradient(0, tl.y - archHeight, 0, tl.y);
+            shellGrad.addColorStop(0, '#160804');
+            shellGrad.addColorStop(0.5, '#3b190b');
+            shellGrad.addColorStop(1, '#1d0b05');
+
+            ctx.fillStyle = shellGrad;
+            ctx.beginPath();
+            ctx.moveTo(tl.x - 60, tl.y + 10);
+            ctx.lineTo(tl.x - 40, tl.y - archHeight + 65);
+            ctx.quadraticCurveTo(midX, tl.y - archHeight - 70, tr.x + 40, tl.y - archHeight + 65);
+            ctx.lineTo(tr.x + 60, tl.y + 10);
+            ctx.closePath();
+            ctx.fill();
+
+            // Organic Walnut Shell Ribs
+            ctx.strokeStyle = 'rgba(15, 5, 2, 0.72)';
+            ctx.lineWidth = 7;
+            for (let i = 1; i <= 11; i++) {
+                const t = i / 12;
+                const rx = tl.x + (tr.x - tl.x) * t;
+                const curveDrop = Math.pow((t - 0.5) * 2, 2) * 58;
+                ctx.beginPath();
+                ctx.moveTo(rx, tl.y);
+                ctx.quadraticCurveTo(rx + (t - 0.5) * 35, tl.y - archHeight * 0.5, rx, tl.y - archHeight + curveDrop);
+                ctx.stroke();
+            }
+
+            // Stained-Glass Disco Rose Windows (Left & Right)
+            [-330, 330].forEach((offsetX, idx) => {
+                const wx = midX + offsetX;
+                const wy = tl.y - 125;
+                const r = 56;
+
+                ctx.save();
+                ctx.translate(wx, wy);
+                ctx.fillStyle = '#12071a';
+                ctx.beginPath();
+                ctx.arc(0, 0, r + 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                const colors = ['#ec4899', '#facc15', '#38bdf8', '#a855f7'];
+                for (let s = 0; s < 8; s++) {
+                    const a0 = (s * Math.PI) / 4 + beatPulse * 0.12 * (idx === 0 ? 1 : -1);
+                    const a1 = a0 + Math.PI / 4;
+                    ctx.fillStyle = colors[s % colors.length];
+                    ctx.globalAlpha = 0.78;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.arc(0, 0, r, a0, a1);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                ctx.strokeStyle = '#d4a338';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, r, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // Swaying Gold Chain Chandeliers
+            [-470, 470].forEach((offsetX, idx) => {
+                const cx = midX + offsetX;
+                const sway = Math.sin(beatPulse * 0.45 + idx) * 10;
+                const topY = tl.y - archHeight + 35;
+                const hangY = tl.y - 145;
+
+                ctx.strokeStyle = '#d4a338';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(cx, topY);
+                ctx.lineTo(cx + sway, hangY);
+                ctx.stroke();
+
+                // Chandelier Ring & Glowing Candles
+                ctx.fillStyle = '#92400e';
+                ctx.strokeStyle = '#facc15';
+                ctx.beginPath();
+                ctx.ellipse(cx + sway, hangY, 34, 9, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                [-24, 0, 24].forEach(bx => {
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.arc(cx + sway + bx, hangY - 7, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            });
+
+            // Volumetric God-Ray Spotlights Sweeping Across Stage
+            const swayBeam = Math.sin(beatPulse * 0.4) * 210;
+            [-330, 330].forEach((offsetX, idx) => {
+                const sx = midX + offsetX;
+                const sy = tl.y - 125;
+                const beamGrad = ctx.createLinearGradient(sx, sy, sx + swayBeam * (idx === 0 ? 1 : -1), tl.y + 420);
+                beamGrad.addColorStop(0, idx === 0 ? 'rgba(236, 72, 153, 0.22)' : 'rgba(56, 189, 248, 0.22)');
+                beamGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = beamGrad;
+                ctx.beginPath();
+                ctx.moveTo(sx - 25, sy);
+                ctx.lineTo(sx + 25, sy);
+                ctx.lineTo(sx + 190 + swayBeam * (idx === 0 ? 1 : -1), tl.y + 420);
+                ctx.lineTo(sx - 150 + swayBeam * (idx === 0 ? 1 : -1), tl.y + 420);
+                ctx.closePath();
+                ctx.fill();
+            });
+
+            // Elevated DON HAZELNUT DJ Altar at Center Back Wall
+            const altarX = midX;
+            const altarY = tl.y;
+
+            // Silhouette of Don Hazelnut Watching from the Altar
+            ctx.save();
+            ctx.translate(altarX, altarY - 58);
+            const bobBoss = Math.sin(beatPulse * 1.5) * 3;
+            ctx.translate(0, bobBoss);
+
+            // Demonic Horns & Ears Silhouette
+            ctx.fillStyle = '#180d1c';
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, -18, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath();
+            ctx.moveTo(-10, -30);
+            ctx.lineTo(-20, -48);
+            ctx.lineTo(-3, -33);
+            ctx.moveTo(10, -30);
+            ctx.lineTo(20, -48);
+            ctx.lineTo(3, -33);
+            ctx.fill();
+
+            // Glowing Tinted Shades
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(-11, -21, 22, 5);
+            ctx.restore();
+
+            // Ornate Gold & Walnut DJ Altar Podium
+            ctx.fillStyle = '#1d0d26';
+            ctx.strokeStyle = '#d4a338';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(altarX - 155, altarY - 56, 310, 56, [12, 12, 0, 0]);
+            ctx.fill();
+            ctx.stroke();
+
+            // Spinning Turntables + Neon Banner
+            [-95, 95].forEach((tx, idx) => {
+                ctx.save();
+                ctx.translate(altarX + tx, altarY - 46);
+                ctx.scale(1, 0.55);
+                ctx.fillStyle = '#09040d';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, 26, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.rotate(beatPulse * (idx === 0 ? 1.5 : -1.5));
+                ctx.strokeStyle = '#facc15';
+                ctx.beginPath();
+                ctx.moveTo(-18, 0);
+                ctx.lineTo(18, 0);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            ctx.font = "900 13px 'Segoe UI', sans-serif";
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#facc15';
+            ctx.fillText("DON HAZELNUT'S VIP ALTAR", altarX, altarY - 22);
+
+            // Carved Walnut Balustrade Railing along North Edge
+            ctx.fillStyle = '#2b1208';
+            ctx.fillRect(tl.x, tl.y - 12, tr.x - tl.x, 12);
+            ctx.strokeStyle = '#d4a338';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(tl.x, tl.y - 12, tr.x - tl.x, 12);
+        }
+
+        function draw45DegreeDanceFloor() {
+            const c0 = worldToScreen(0, 0, 0);
+            const c1 = worldToScreen(ARENA_W, 0, 0);
+            const c2 = worldToScreen(ARENA_W, ARENA_D, 0);
+            const c3 = worldToScreen(0, ARENA_D, 0);
+
+            // Diorama Stage Slab Thickness at Bottom Edge
+            ctx.fillStyle = '#240f06';
+            ctx.beginPath();
+            ctx.moveTo(c3.x, c3.y);
+            ctx.lineTo(c2.x, c2.y);
+            ctx.lineTo(c2.x, c2.y + 24);
+            ctx.lineTo(c3.x, c3.y + 24);
+            ctx.closePath();
+            ctx.fill();
+
+            // Rich Polished Dark Walnut Wood Dance Floor
+            const floorGrad = ctx.createRadialGradient(
+                ARENA_W * 0.5,
+                ARENA_D * 0.48 * FLOOR_SCALE_Y,
+                80,
+                ARENA_W * 0.5,
+                ARENA_D * 0.5 * FLOOR_SCALE_Y,
+                780
+            );
+            floorGrad.addColorStop(0, '#36192c');
+            floorGrad.addColorStop(0.55, '#22101e');
+            floorGrad.addColorStop(1, '#130812');
+
+            ctx.fillStyle = floorGrad;
+            ctx.beginPath();
+            ctx.moveTo(c0.x, c0.y);
+            ctx.lineTo(c1.x, c1.y);
+            ctx.lineTo(c2.x, c2.y);
+            ctx.lineTo(c3.x, c3.y);
+            ctx.closePath();
+            ctx.fill();
+
+            // Polished Wood Plank Lines (45° Perspective)
+            ctx.strokeStyle = 'rgba(212, 163, 56, 0.13)';
+            ctx.lineWidth = 1.5;
+            for (let r = 1; r < 12; r++) {
+                const wy = (ARENA_D / 12) * r;
+                const pl = worldToScreen(0, wy, 0);
+                const pr = worldToScreen(ARENA_W, wy, 0);
+                ctx.beginPath();
+                ctx.moveTo(pl.x, pl.y);
+                ctx.lineTo(pr.x, pr.y);
+                ctx.stroke();
+            }
+
+            // Reactive Equalizer Floor Tiles in Center Zone
+            const tileCols = 8;
+            const tileRows = 4;
+            for (let gx = 0; gx < tileCols; gx++) {
+                for (let gy = 0; gy < tileRows; gy++) {
+                    const wx0 = 360 + gx * 95;
+                    const wy0 = 230 + gy * 90;
+                    const wx1 = wx0 + 88;
+                    const wy1 = wy0 + 82;
+                    const pulse = Math.sin(beatPulse * 1.4 + gx * 0.8 + gy * 1.1);
+                    if (pulse > 0.25) {
+                        const p0 = worldToScreen(wx0, wy0, 0);
+                        const p1 = worldToScreen(wx1, wy0, 0);
+                        const p2 = worldToScreen(wx1, wy1, 0);
+                        const p3 = worldToScreen(wx0, wy1, 0);
+                        ctx.fillStyle = (gx + gy) % 2 === 0 ? 'rgba(236, 72, 153, 0.12)' : 'rgba(250, 204, 21, 0.11)';
+                        ctx.beginPath();
+                        ctx.moveTo(p0.x, p0.y);
+                        ctx.lineTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.lineTo(p3.x, p3.y);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // Sacred Party Sigil Circle in Center of Floor (Foreshortened by sin(45°) = 0.7071)
+            const center = worldToScreen(ARENA_W * 0.5, ARENA_D * 0.5, 0);
+            const sigilR = 175 + Math.sin(beatPulse) * 4;
+            ctx.save();
+            ctx.translate(center.x, center.y);
+            ctx.scale(1, FLOOR_SCALE_Y);
+
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.36)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(0, 0, sigilR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(244, 63, 94, 0.3)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, sigilR * 0.72, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Sacred 6-Point Star inside Sigil
+            ctx.rotate(beatPulse * 0.08);
+            ctx.strokeStyle = 'rgba(212, 163, 56, 0.24)';
+            ctx.lineWidth = 2;
+            for (let tri = 0; tri < 2; tri++) {
+                ctx.beginPath();
+                for (let k = 0; k < 3; k++) {
+                    const ang = (k * Math.PI * 2) / 3 + tri * Math.PI;
+                    const px = Math.cos(ang) * sigilR * 0.72;
+                    const py = Math.sin(ang) * sigilR * 0.72;
+                    if (k === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Scattered Crushed Party Cups & Gold Coins on Dance Floor
+            for (let i = 0; i < 14; i++) {
+                const cx = 180 + ((i * 197) % (ARENA_W - 360));
+                const cy = 140 + ((i * 131) % (ARENA_D - 220));
+                const p = worldToScreen(cx, cy, 0);
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(239, 68, 68, 0.55)' : 'rgba(250, 204, 21, 0.65)';
+                ctx.beginPath();
+                ctx.ellipse(p.x, p.y, i % 2 === 0 ? 5 : 3.5, 2.5, (i % 4) * 0.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Warm Atmospheric Depth Haze near Back Wall
+            const hazeGrad = ctx.createLinearGradient(0, c0.y, 0, c0.y + 130);
+            hazeGrad.addColorStop(0, 'rgba(244, 63, 94, 0.16)');
+            hazeGrad.addColorStop(1, 'rgba(244, 63, 94, 0)');
+            ctx.fillStyle = hazeGrad;
+            ctx.fillRect(c0.x, c0.y, c1.x - c0.x, 130);
+
+            // Ornate Gold Perimeter Border
+            ctx.strokeStyle = '#d4a338';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(c0.x, c0.y);
+            ctx.lineTo(c1.x, c1.y);
+            ctx.lineTo(c2.x, c2.y);
+            ctx.lineTo(c3.x, c3.y);
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        function drawFloorHazards() {
+            hazards.forEach(h => {
+                const pos = worldToScreen(h.x, h.y, 0);
+                ctx.save();
+                ctx.translate(pos.x, pos.y);
+                ctx.scale(1, FLOOR_SCALE_Y);
+
+                if (h.type === 'shockwave') {
+                    const prog = 1 - h.life / h.maxLife;
+                    ctx.strokeStyle = h.color || '#facc15';
+                    ctx.lineWidth = 7 * (1 - prog);
+                    ctx.globalAlpha = 1 - prog;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, h.maxRadius * prog, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else if (h.type === 'dance_zone' || h.type === 'frenzy_zone') {
+                    const alpha = Math.min(0.45, (h.life / h.maxLife) * 0.55);
+                    ctx.fillStyle = h.type === 'dance_zone' ? `rgba(244, 114, 182, ${alpha})` : `rgba(192, 132, 252, ${alpha})`;
+                    ctx.strokeStyle = h.type === 'dance_zone' ? '#facc15' : '#c084fc';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, h.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (h.type === 'mortar_target') {
+                    const prog = 1 - h.life / h.maxLife;
+                    ctx.fillStyle = 'rgba(244, 63, 94, 0.24)';
+                    ctx.strokeStyle = '#facc15';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, h.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.strokeStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, h.radius * prog, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            });
+        }
+
+        function drawSlashArcs() {
+            slashArcs.forEach(sa => {
+                const pos = worldToScreen(sa.x, sa.y, 34);
+                ctx.save();
+                ctx.translate(pos.x, pos.y);
+                ctx.scale(1, FLOOR_SCALE_Y);
+                ctx.strokeStyle = sa.color;
+                ctx.globalAlpha = sa.life / sa.maxLife;
+                ctx.lineWidth = sa.width;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(0, 0, sa.radius, sa.angle - sa.spread * 0.5, sa.angle + sa.spread * 0.5);
+                ctx.stroke();
+                ctx.restore();
+            });
+        }
+
+        function drawRangedTelegraphs() {
+            enemies.forEach(e => {
+                if (e.type === 'ranged' && e.telegraphTimer > 0) {
+                    const p0 = worldToScreen(e.x, e.y, 30);
+                    const p1 = worldToScreen(e.x + Math.cos(e.aimAngle) * 440, e.y + Math.sin(e.aimAngle) * 440, 30);
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(244, 63, 94, 0.72)';
+                    ctx.setLineDash([8, 6]);
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(p0.x, p0.y);
+                    ctx.lineTo(p1.x, p1.y);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            });
+        }
+
+        // ==========================================
+        // 45° STORYBOOK PAPER-CUTOUT SPRITE RENDERERS
+        // Cream-White Sticker Border (#FFF7E6) + Crisp Ink Outline (#180D1C)
+        // ==========================================
+        function drawMannyCutout(p) {
+            const pos = worldToScreen(p.x, p.y, 0);
+            const bob = Math.abs(Math.sin(p.walkCycle)) * 5;
+            const tilt = Math.sin(p.walkCycle) * 0.05;
+
+            // Soft Elliptical Ground Contact Shadow
+            ctx.fillStyle = 'rgba(10, 4, 15, 0.58)';
+            ctx.beginPath();
+            ctx.ellipse(pos.x, pos.y + 3, 28, 28 * FLOOR_SCALE_Y, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Floor Directional Aim Indicator
+            const aimTip = worldToScreen(p.x + Math.cos(p.aimAngle) * 68, p.y + Math.sin(p.aimAngle) * 68, 0);
+            ctx.strokeStyle = p.weapon === 0 ? 'rgba(250, 204, 21, 0.85)' : 'rgba(56, 189, 248, 0.9)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            ctx.lineTo(aimTip.x, aimTip.y);
+            ctx.stroke();
+
+            // 45° Upright Elevation Scale (cos(45°) = 0.7071 perspective boost)
+            const elevationY = 0.88 + SPRITE_SCALE_Y * 0.45;
+            ctx.save();
+            ctx.translate(pos.x, pos.y - bob);
+            ctx.rotate(tilt);
+            ctx.scale(p.facing * p.squashX * 1.16, p.squashY * elevationY);
+
+            if (p.invulnTimer > 0 && Math.floor(p.invulnTimer * 22) % 2 === 0) {
+                ctx.globalAlpha = 0.58;
+            }
+
+            // Cream-White Storybook Sticker Border (#FFF7E6) + Dark Ink Rim (#180D1C)
+            ctx.fillStyle = p.hitFlash > 0 ? '#ffffff' : '#fff7e6';
+            ctx.strokeStyle = '#180d1c';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.ellipse(0, -37, 25, 42, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Denim Bell-Bottom Jeans
+            ctx.fillStyle = '#1e3a8a';
+            ctx.strokeStyle = '#180d1c';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-12, -20);
+            ctx.lineTo(-16, 0);
+            ctx.lineTo(-3, 0);
+            ctx.lineTo(0, -14);
+            ctx.lineTo(3, 0);
+            ctx.lineTo(16, 0);
+            ctx.lineTo(12, -20);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Open Gold-Trimmed White & Crimson Elvis Rockstar Jacket
+            ctx.fillStyle = '#fff7e6';
+            ctx.beginPath();
+            ctx.roundRect(-17, -48, 34, 30, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            // Crimson Lapels & Gold Trim
+            ctx.fillStyle = '#be123c';
+            ctx.beginPath();
+            ctx.moveTo(-14, -47);
+            ctx.lineTo(-5, -47);
+            ctx.lineTo(-7, -20);
+            ctx.lineTo(-15, -20);
+            ctx.closePath();
+            ctx.moveTo(14, -47);
+            ctx.lineTo(5, -47);
+            ctx.lineTo(7, -20);
+            ctx.lineTo(15, -20);
+            ctx.closePath();
+            ctx.fill();
+
+            // Chipmunk Chest Fur + Oversized Gold Walnut Medallion Chain
+            ctx.fillStyle = '#b45309';
+            ctx.fillRect(-6, -46, 12, 26);
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(-6, -45);
+            ctx.lineTo(0, -31);
+            ctx.lineTo(6, -45);
+            ctx.stroke();
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(0, -29, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Chipmunk Head, Rounded Ears & Towering Jet-Black Elvis Pompadour
+            ctx.fillStyle = '#92400e';
+            ctx.strokeStyle = '#180d1c';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(-11, -60, 5.5, 0, Math.PI * 2);
+            ctx.arc(11, -60, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.arc(0, -54, 14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Towering Jet-Black Pompadour
+            ctx.fillStyle = '#180d1c';
+            ctx.beginPath();
+            ctx.ellipse(3, -67, 17, 10, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Gold-Rimmed Rockstar Shades
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(-1, -58, 15, 5.5);
+
+            // Active Weapon Arm
+            ctx.save();
+            ctx.translate(11, -36);
+            ctx.rotate(p.swingTimer > 0 ? -0.9 : 0.15);
+
+            if (p.weapon === 0) {
+                // THE PARTY-MONGER GAUNTLET (Leather + 3 Steel Blades + Walnut Palm + Dangling Ring)
+                ctx.fillStyle = '#78350f';
+                ctx.strokeStyle = '#180d1c';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(0, -7, 19, 14, 4);
+                ctx.fill();
+                ctx.stroke();
+
+                // 3 Curved Steel Knuckle Blades
+                ctx.fillStyle = '#e2e8f0';
+                for (let b = -4; b <= 4; b += 4) {
+                    ctx.beginPath();
+                    ctx.moveTo(18, b - 1.5);
+                    ctx.lineTo(30, b - 1);
+                    ctx.lineTo(18, b + 1.5);
+                    ctx.fill();
+                }
+
+                // Dangling Fur-Wrapped Triangular Signet Ring & Gold Pearl
+                ctx.strokeStyle = '#d4a338';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(6, 7);
+                ctx.lineTo(4, 15);
+                ctx.stroke();
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(4, 17, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                // GUNBLADE SABER (Revolving Brass Cylinder + Crimson-Gold Rapier Blade)
+                ctx.fillStyle = '#d97706';
+                ctx.strokeStyle = '#180d1c';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(0, -5, 13, 10, 3);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#f43f5e';
+                ctx.beginPath();
+                ctx.moveTo(13, -3.5);
+                ctx.lineTo(46, -1);
+                ctx.lineTo(41, 3.5);
+                ctx.lineTo(13, 3.5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        function drawEnemyCutout(e) {
+            const pos = worldToScreen(e.x, e.y, 0);
+            const wiggle = e.status === 'dancing'
+                ? Math.sin(e.animPhase * 2) * 8
+                : Math.abs(Math.sin(e.animPhase)) * 3.5;
+            const tilt = e.status === 'dancing' ? Math.sin(e.animPhase * 2) * 0.25 : Math.sin(e.animPhase) * 0.05;
+
+            // Ground Contact Shadow
+            ctx.fillStyle = 'rgba(10, 4, 15, 0.54)';
+            ctx.beginPath();
+            ctx.ellipse(pos.x, pos.y + 3, e.isBoss ? 30 : 21, (e.isBoss ? 30 : 21) * FLOOR_SCALE_Y, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const elevationY = 0.88 + SPRITE_SCALE_Y * 0.45;
+            const scaleMul = e.isBoss ? 1.35 : 1.0;
+
+            ctx.save();
+            ctx.translate(pos.x + (e.status === 'dancing' ? wiggle * 0.5 : 0), pos.y - Math.abs(wiggle));
+            ctx.rotate(tilt);
+            ctx.scale(e.facing * 1.12 * scaleMul, elevationY * scaleMul);
+
+            // Cream-White Storybook Sticker Border (#FFF7E6) + Dark Ink Rim (#180D1C)
+            ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : (e.status === 'frenzy' ? '#e9d5ff' : '#fff7e6');
+            ctx.strokeStyle = '#180d1c';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.ellipse(0, -29, 19, 32, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Archetype Outfit Body
+            let bodyColor = '#ec4899'; // Rave Clubber
+            if (e.isBoss) bodyColor = '#991b1b';
+            else if (e.type === 'shield') bodyColor = '#b45309';
+            else if (e.type === 'ranged') bodyColor = '#4338ca';
+            if (e.status === 'frenzy') bodyColor = '#9333ea';
+
+            ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : bodyColor;
+            ctx.strokeStyle = '#180d1c';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(-13, -37, 26, 31, 7);
+            ctx.fill();
+            ctx.stroke();
+
+            // Chipmunk Head & Ears
+            ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : '#92400e';
+            ctx.beginPath();
+            ctx.arc(-8, -48, 4.5, 0, Math.PI * 2);
+            ctx.arc(8, -48, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : '#b45309';
+            ctx.beginPath();
+            ctx.arc(0, -43, 11.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Boss Lieutenant Horns
+            if (e.isBoss) {
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.moveTo(-7, -51);
+                ctx.lineTo(-15, -64);
+                ctx.lineTo(-2, -53);
+                ctx.moveTo(7, -51);
+                ctx.lineTo(15, -64);
+                ctx.lineTo(2, -53);
+                ctx.fill();
+            }
+
+            // Shades
+            ctx.fillStyle = e.type === 'ranged' ? '#22d3ee' : '#facc15';
+            ctx.fillRect(-1, -46, 13, 4.5);
+
+            // Archetype Weapons / Shields
+            if ((e.type === 'shield' || e.isBoss) && e.shieldHp > 0) {
+                // Gold-Plated Velvet Riot Shield
+                ctx.fillStyle = '#facc15';
+                ctx.strokeStyle = '#180d1c';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(7, -40, 12, 36, 4);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#be123c';
+                ctx.fillRect(10, -35, 6, 26);
+            } else if (e.type === 'melee') {
+                // Glowing Rave Glowstick Club
+                ctx.strokeStyle = '#22d3ee';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(11, -24);
+                ctx.lineTo(22, -39);
+                ctx.stroke();
+            } else if (e.type === 'ranged') {
+                // Synth-Sniper Blaster
+                ctx.fillStyle = '#180d1c';
+                ctx.fillRect(9, -29, 16, 6);
+                ctx.fillStyle = '#f43f5e';
+                ctx.fillRect(21, -30, 5, 8);
+            }
+
+            ctx.restore();
+
+            // Dancing Musical Notes
+            if (e.status === 'dancing') {
+                ctx.font = 'bold 16px sans-serif';
+                ctx.fillStyle = '#facc15';
+                ctx.fillText('♪', pos.x - 20, pos.y - 72 - Math.sin(e.animPhase) * 6);
+                ctx.fillText('♫', pos.x + 14, pos.y - 80 + Math.cos(e.animPhase) * 6);
+            }
+
+            // Compact HP Bar above Cutout
+            const barW = e.isBoss ? 58 : 40;
+            const barY = e.isBoss ? pos.y - 86 : pos.y - 64;
+            ctx.fillStyle = 'rgba(15, 7, 20, 0.85)';
+            ctx.fillRect(pos.x - barW * 0.5, barY, barW, 5);
+            ctx.fillStyle = e.isBoss ? '#facc15' : (e.status === 'frenzy' ? '#c084fc' : '#ef4444');
+            ctx.fillRect(pos.x - barW * 0.5, barY, barW * Math.max(0, e.hp / e.maxHp), 5);
+        }
+
+        function drawPropCutout(pr) {
+            const pos = worldToScreen(pr.x, pr.y, 0);
+
+            // Ground Contact Shadow
+            ctx.fillStyle = 'rgba(10, 4, 15, 0.58)';
+            ctx.beginPath();
+            ctx.ellipse(pos.x, pos.y + 4, 38, 38 * FLOOR_SCALE_Y, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const elevationY = 0.88 + SPRITE_SCALE_Y * 0.45;
+            ctx.save();
+            ctx.translate(pos.x, pos.y);
+            ctx.scale(1.15, elevationY);
+
+            if (pr.type === 'speaker') {
+                const beatScale = 1 + Math.sin(beatPulse * 2 + pr.pulsePhase) * 0.045;
+                ctx.scale(beatScale, beatScale);
+
+                // Cream-White Sticker Border + Ink Rim
+                ctx.fillStyle = pr.hitFlash > 0 ? '#ffffff' : '#fff7e6';
+                ctx.strokeStyle = '#180d1c';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(-34, -86, 68, 88, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                // Walnut Wood Subwoofer Cabinet
+                ctx.fillStyle = pr.hitFlash > 0 ? '#ffffff' : '#451a03';
+                ctx.beginPath();
+                ctx.roundRect(-30, -82, 60, 80, 9);
+                ctx.fill();
+
+                ctx.strokeStyle = '#d4a338';
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(-25, -77, 50, 70);
+
+                // Pulsing Neon Speaker Cones
+                [-56, -25].forEach((cy, idx) => {
+                    ctx.fillStyle = '#180d1c';
+                    ctx.beginPath();
+                    ctx.arc(0, cy, idx === 0 ? 13 : 17, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = idx === 0 ? '#38bdf8' : '#ec4899';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(0, cy, (idx === 0 ? 9 : 12) + Math.sin(beatPulse * 2) * 1.5, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+            } else {
+                // VIP Champagne Mortar
+                ctx.fillStyle = pr.hitFlash > 0 ? '#ffffff' : '#fff7e6';
+                ctx.strokeStyle = '#180d1c';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(-28, -70, 56, 72, 14);
+                ctx.fill();
+                ctx.stroke();
+
+                // Gold VIP Ice Bucket
+                ctx.fillStyle = '#eab308';
+                ctx.beginPath();
+                ctx.moveTo(-22, -4);
+                ctx.lineTo(-26, -36);
+                ctx.lineTo(26, -36);
+                ctx.lineTo(22, -4);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Champagne Bottle Cannon
+                ctx.save();
+                ctx.translate(0, -36);
+                ctx.rotate(-0.22);
+                ctx.fillStyle = '#15803d';
+                ctx.beginPath();
+                ctx.roundRect(-10, -28, 20, 30, 5);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(-5, -36, 10, 10);
+                ctx.restore();
+            }
+
+            ctx.restore();
+
+            // Prop HP Bar
+            const hpPct = Math.max(0, pr.hp / pr.maxHp);
+            ctx.fillStyle = 'rgba(15, 7, 20, 0.85)';
+            ctx.fillRect(pos.x - 26, pos.y - 96, 52, 5);
+            ctx.fillStyle = pr.type === 'speaker' ? '#38bdf8' : '#facc15';
+            ctx.fillRect(pos.x - 26, pos.y - 96, 52 * hpPct, 5);
+        }
+
+        function drawPickupCutout(pk) {
+            const floatZ = 18 + Math.sin(beatPulse * 1.5) * 6;
+            const pos = worldToScreen(pk.x, pk.y, floatZ);
+
+            ctx.fillStyle = 'rgba(10, 4, 15, 0.45)';
+            ctx.beginPath();
+            ctx.ellipse(pos.x, pos.y + floatZ * SPRITE_SCALE_Y, 12, 12 * FLOOR_SCALE_Y, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = pk.type === 'hp' ? '#fb7185' : '#facc15';
+            ctx.strokeStyle = '#fff7e6';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#180d1c';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(pk.type === 'hp' ? '+' : '★', pos.x, pos.y + 0.5);
+        }
+
+        function drawProjectile(pr) {
+            const pos = worldToScreen(pr.x, pr.y, 32);
+            ctx.fillStyle = pr.color;
+            ctx.strokeStyle = '#fff7e6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, pr.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        function drawAmbientMotes() {
+            ambientMotes.forEach(m => {
+                const pos = worldToScreen(m.x, m.y, m.z);
+                ctx.globalAlpha = 0.35 + Math.sin(m.phase) * 0.25;
+                ctx.fillStyle = m.color;
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, m.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        function drawParticlesAndPopups() {
+            particles.forEach(pt => {
+                const pos = worldToScreen(pt.x, pt.y, pt.z);
+                ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, pt.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            floatingTexts.forEach(ft => {
+                const pos = worldToScreen(ft.x, ft.y, ft.z);
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, ft.life / (ft.maxLife * 0.45));
+                ctx.font = `900 ${Math.round(18 * ft.scale)}px 'Segoe UI', sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#180d1c';
+                ctx.strokeText(ft.text, pos.x, pos.y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, pos.x, pos.y);
+                ctx.restore();
+            });
+        }
+
+        function drawForegroundDioramaFrame() {
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Vignette Edge Depth
+            const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.34, w * 0.5, h * 0.5, w * 0.72);
+            vig.addColorStop(0, 'rgba(0,0,0,0)');
+            vig.addColorStop(1, 'rgba(6, 2, 10, 0.65)');
+            ctx.fillStyle = vig;
+            ctx.fillRect(0, 0, w, h);
+
+            // Foreground Dark Silhouettes (Cracked Walnut Shell Halves & Velvet Rope Stanchions at Bottom Corners)
+            ctx.fillStyle = '#0d0512';
+            ctx.strokeStyle = '#29121f';
+            ctx.lineWidth = 2;
+
+            // Bottom-Left Cracked Walnut Silhouette & Bass Horn
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+            ctx.lineTo(0, h - 135);
+            ctx.quadraticCurveTo(95, h - 125, 165, h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Bottom-Right Cracked Walnut Silhouette & Velvet Stanchion
+            ctx.beginPath();
+            ctx.moveTo(w, h);
+            ctx.lineTo(w, h - 135);
+            ctx.quadraticCurveTo(w - 95, h - 125, w - 165, h);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Foreground Velvet Rope Swag
+            ctx.strokeStyle = '#4c0519';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(0, h - 42);
+            ctx.quadraticCurveTo(110, h - 14, 220, h);
+            ctx.moveTo(w, h - 42);
+            ctx.quadraticCurveTo(w - 110, h - 14, w - 220, h);
+            ctx.stroke();
+        }
+
+        // ==========================================
+        // INPUT LISTENERS & WINDOW LIFECYCLE
+        // ==========================================
+        function updateAim(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const sx = ((clientX - rect.left) / rect.width) * canvas.width;
+            const sy = ((clientY - rect.top) / rect.height) * canvas.height;
+            const worldMouseX = (sx - canvas.width * 0.5) / camera.zoom + camera.x;
+            const worldMouseY = (sy - canvas.height * 0.54) / camera.zoom + camera.y;
+            const wp = screenToWorld(worldMouseX, worldMouseY);
+
+            player.aimAngle = Math.atan2(wp.y - player.y, wp.x - player.x);
+            player.facing = Math.cos(player.aimAngle) >= 0 ? 1 : -1;
+        }
+
+        window.addEventListener('keydown', (e) => {
+            const k = e.key.toLowerCase();
+            keys[k] = true;
+            if (gameState !== 'PLAYING') return;
+
+            if (k === '1') switchWeapon(0);
+            else if (k === '2') switchWeapon(1);
+            else if (k === 'tab') {
+                e.preventDefault();
+                switchWeapon(player.weapon === 0 ? 1 : 0);
+            } else if (k === 'q') castRingCurse('sonic');
+            else if (k === 'e') castRingCurse('dance');
+            else if (k === 'r') castRingCurse('frenzy');
+            else if (k === 'f') triggerFinisher();
+            else if (e.code === 'Space') {
+                e.preventDefault();
+                performDash();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            keys[e.key.toLowerCase()] = false;
+        });
+
+        canvas.addEventListener('mousemove', (e) => updateAim(e.clientX, e.clientY));
+
+        canvas.addEventListener('mousedown', (e) => {
+            initAudio();
+            updateAim(e.clientX, e.clientY);
+            if (gameState !== 'PLAYING') return;
+            if (e.button === 0) performPrimaryAttack();
+            else if (e.button === 2) performSecondaryAttack();
+        });
+
+        canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        canvas.addEventListener('wheel', (e) => {
+            if (gameState !== 'PLAYING') return;
+            e.preventDefault();
+            switchWeapon(player.weapon === 0 ? 1 : 0);
+        }, { passive: false });
+
+        canvas.addEventListener('touchstart', (e) => {
+            initAudio();
+            if (e.touches.length > 0) {
+                updateAim(e.touches[0].clientX, e.touches[0].clientY);
+                if (gameState === 'PLAYING') performPrimaryAttack();
+            }
+        }, { passive: true });
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            initAudio();
+            startGame();
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            initAudio();
+            startGame();
+        });
+
+        function startGame() {
+            resetGame();
+            gameState = 'PLAYING';
+            document.getElementById('startOverlay').classList.add('hidden');
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+            startWave(1);
+        }
+
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            if (!container) return;
+            const rect = container.getBoundingClientRect();
+            canvas.width = Math.max(640, Math.floor(rect.width));
+            canvas.height = Math.max(420, Math.floor(rect.height));
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        let lastTimestamp = 0;
+        function mainLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+            lastTimestamp = timestamp;
+
+            update(dt);
+            render();
+            requestAnimationFrame(mainLoop);
+        }
+
+        window.onload = function () {
+            resizeCanvas();
+            resetGame();
+            requestAnimationFrame(mainLoop);
+        };
+    </script>
+</body>
+</html>

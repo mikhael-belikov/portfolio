@@ -23,6 +23,8 @@
       brief: 'Design and physically fabricate a real-life scale signature weapon/prop tied directly to your original character\'s theme, personality, and world.',
       pipeline: 'Pre-viz ideation sketches → Moodboard → Naming & Lore ("The Party-Monger") → Digital Asset Book → Physical mixed-media fabrication (walnut-shell gauntlet with brass knuckles, sharp edges, metal rings, leather, and hanging chains).',
       tools: ['Prop Design', 'Photoshop', 'Physical Prototyping'],
+      images: ['work/Prop Design/Gloves/gloves (1).png'],
+      files: [{name: 'Digital Asset Book (PDF)', path: 'work/Prop Design/Gloves/Digital Asset Book_ The Party-Monger (Mandy - Game Prop & Asset Design) (2) (1).pdf'}],
     },
     'wallet-chucks': {
       title: 'Wallet-Chucks',
@@ -30,6 +32,7 @@
       brief: 'Transform an ordinary everyday item into a functional combat weapon.',
       pipeline: 'Ideation & mechanism breakdown transforming a standard wallet into nunchuck-inspired close-quarters weaponry.',
       tools: ['Concept Art', 'Mechanism Design', 'Illustration'],
+      images: ['work/Prop Design/Wallet/Final.png', 'work/Prop Design/Wallet/THUMNAIL.jpeg'],
     },
     'robocop-helmets': {
       title: 'RoboCop Helmet — 3-Era Cultural Redesign',
@@ -37,6 +40,7 @@
       brief: 'Analyze an iconic prop from film/media for proportions and design language, then reimagine it across three distinct historical/cultural eras.',
       pipeline: 'Original helmet proportion & material breakdown → 3 Era Redesigns: Feudal Japanese (Samurai Kabuto), Soviet Cold War Tactical, and 15th-Century European Gothic Sallet.',
       tools: ['Concept Art', 'Hard-Surface Design', 'Photoshop'],
+      images: ['work/Prop Design/Robocop/THUMNAIL.png', 'work/Prop Design/Robocop/image.png', 'work/Prop Design/Robocop/robocop2 (1).png', 'work/Prop Design/Robocop/robocop5 (1).png'],
     },
     'madness-study': {
       title: 'Style Study — Madness: Project Nexus',
@@ -44,6 +48,7 @@
       brief: 'Deconstruct the character design and visual art direction of an existing game or animated series in depth.',
       pipeline: 'Analytical presentation deck breaking down Madness: Project Nexus\'s signature "Nevadean beanie-bag" body construction, floating limbs, silhouette readability, and gritty combat aesthetic.',
       tools: ['Analysis', 'Character Design', 'Presentation'],
+      files: [{name: 'Character Analysis (PDF)', path: 'work/Character Design/character design_game character analysis.pdf'}],
     },
     'manny-chipmunk': {
       title: 'Manny the Chipmunk',
@@ -51,6 +56,8 @@
       brief: 'Create an original character from scratch with complete lore, visual identity, and production sheets.',
       pipeline: 'Iterative silhouette/concept explorations → Final Photoshop line art & color palettes → Full turnaround sheet, 5-expression sheet, action/dance poses, and an 11-slide lore & asset presentation.',
       tools: ['Character Design', 'Illustration', 'Photoshop'],
+      images: ['work/Character Design/thumnail.png', 'work/Character Design/manny_final_sketch (1).png', 'work/Character Design/manny_final_line-art (1).png', 'work/Character Design/manny_colorgraded (1).png', 'work/Character Design/manny_finaldrafts (1).png', 'work/Character Design/manny_actionpose (1).png'],
+      files: [{name: 'Character Concept & Inspiration (DOCX)', path: 'work/Character Design/Manny the Chipmunk — Character Concept, Context & Inspiration (1).docx'}],
     },
     'pawtector': {
       title: 'PAWTECTOR',
@@ -58,6 +65,13 @@
       brief: 'Design and build a playable one-button game prototype using AI-assisted workflows alongside formal systems documentation.',
       pipeline: 'MDA-framework Game Concept & Systems Design Proposal (with competitive breakdowns of Jetpack Joyride, Alto\'s Adventure, and Vector 2), custom sprite sheets, GMTK-style physics tuning controls, and playable HTML build.',
       tools: ['Game Design', 'Unity', 'C#', 'UI/UX'],
+      files: [
+        {name: 'Game Pitch Document (DOCX)', path: 'work/Game Design/PAWTECTOR - Final Game Pitch Document.docx'},
+        {name: 'Play Prototype', path: 'work/Game Prototypes/PAWTECTOR_prototype-v5.html'},
+        {name: 'Alto\'s Adventure Analysis (PDF)', path: 'work/Game Design/Alto\'s Adventure — Complete Game Design Analysis.pdf'},
+        {name: 'Jetpack Joyride Analysis (PDF)', path: 'work/Game Design/Jetpack Joyride — Complete Game Design Analysis.pdf'},
+        {name: 'Vector 2 Analysis (PDF)', path: 'work/Game Design/Vector 2 — Complete Game-Design Analysis (1).pdf'},
+      ],
     },
     'walnautr': {
       title: 'WALNAUTR',
@@ -65,6 +79,7 @@
       brief: 'Develop a playable game prototype and full studio-ready game pitch document.',
       pipeline: 'Playable 2.5D arena combat prototype (45° Cult of the Lamb-style camera, melee/ranged enemy AI, weapon-switching between The Party-Monger gauntlet and sword+gun) + full Game Pitch Deck & Lore Bible (starring Manny, God of Party, battling a rival party-monopolizing chipmunk who is secretly the Devil in disguise).',
       tools: ['Unity', 'C#', 'Game Design', 'Animation'],
+      files: [{name: 'Play Prototype', path: 'work/Game Prototypes/party_crasher_2_5d_action_brawler_prototype.html'}],
     },
     'eschaton': {
       title: 'Eschaton Protocol',
@@ -72,6 +87,12 @@
       brief: 'Build a story and AI-assisted animated teaser trailer around three prompt words: Steampunk, Daft Metal, and Eschaton.',
       pipeline: 'In a desaturated 9-to-5 world, corporate drone Arthur awakens as a conduit for Emerald Green Daft Metal—a rebellious cosmic energy triggered by music and pure human emotion—when clockwork invaders led by the skyscraper-sized titan Petite Ben breach reality with oppressive Victorian Blue Rays. Includes both the 5-Act Trailer Script and the Full Feature-Length Story Arc (Arthur, Stella, Ron, Paul, and the orbital Anchor clash).',
       tools: ['Screenwriting', 'AI Animation', 'Storytelling'],
+      images: ['work/Personal Project/arthur.png', 'work/Personal Project/stella.png', 'work/Personal Project/ron.png', 'work/Personal Project/paul.png', 'work/Personal Project/ben.png', 'work/Personal Project/anchor.png', 'work/Personal Project/ore.png', 'work/Personal Project/assault.png', 'work/Personal Project/brute.png', 'work/Personal Project/pawn.png', 'work/Personal Project/snipert.png', 'work/Personal Project/nissan.png', 'work/Personal Project/daft ray.png', 'work/Personal Project/victorian rays.png', 'work/Personal Project/firecracekr.png', 'work/Personal Project/launcerh.png'],
+      files: [
+        {name: 'Trailer Script & Story (DOCX)', path: "work/Personal Project/TRAILER'S Story & Script.docx"},
+        {name: 'Daft Energy Brief (DOCX)', path: 'work/Personal Project/DAFT ENERGY BRIEF.docx'},
+        {name: 'Daft Ore Firecracker (DOCX)', path: 'work/Personal Project/DAFT ORE FIRECRACKER.docx'},
+      ],
     },
     'fifty-hours': {
       title: 'The 50 Hours',
@@ -79,6 +100,7 @@
       brief: 'Write a standalone original genre short story.',
       pipeline: 'John, a hollow, heavily medicated accountant in South Woodbury, Ohio, flushes his pills and sets out on a 50-hour road trip along I-40 to California to finally feel alive—unwittingly unleashing a violent, dissociative parasomnia that turns his cross-country drive into a trail of butchered crime scenes pursued by FBI Agents Jericho and Stan, culminating in a tragic full-circle collision beneath the "WELCOME TO CALIFORNIA" sign.',
       tools: ['Creative Writing', 'Psychological Horror', 'Narrative'],
+      files: [{name: 'Story — Raw Draft (DOCX)', path: 'work/Storytelling/Story - RAW, not refined SEM1.docx'}],
     },
     'sem3-storytelling': {
       title: 'Semester 3 Storytelling Assignments',
@@ -86,6 +108,13 @@
       brief: 'Complete semester coursework covering narrative adaptation and character design exercises.',
       pipeline: '3-Part Personal-to-Game Narrative Adaptation (Ellie Barbara & Professor Brown), Seven Deadly Sins Mischievous Trap-Setter Character Study, and 2D Unity Narrative Game (GitHub).',
       tools: ['Unity', 'Narrative Design', 'Character Study'],
+      files: [
+        {name: 'Task 1: Video Game Concept (DOCX)', path: 'work/Storytelling/Assignment 1 - Task 1_ Video Game Concept SEM3.docx'},
+        {name: 'Task 2: Board Game Concept (DOCX)', path: 'work/Storytelling/Assignment 1 - Task 2_ Board Game Concept SEM3.docx'},
+        {name: 'Task 3: One Button Game (DOCX)', path: 'work/Storytelling/Assignment 1 - Task 3_ One Button Game SEM3.docx'},
+        {name: 'Storytelling Class 2 (DOCX)', path: 'work/Storytelling/Assignment 2 - Storytelling Class 2 SEM3.docx'},
+        {name: 'Assignment 2 SEM1 (PDF)', path: 'work/Storytelling/Assignment 2 SEM1.pdf'},
+      ],
     },
     'violence-research': {
       title: 'Effect of Violence in Video Games on Human Psychological Behavior',
@@ -93,6 +122,11 @@
       brief: 'Conduct academic research and present findings on a critical topic in gaming culture.',
       pipeline: 'Full research paper and slide deck examining virtual violence, catharsis vs. aggression debates, and emotional self-regulation.',
       tools: ['Research', 'Academic Writing', 'Data Analysis'],
+      files: [
+        {name: 'Final Research Paper (PDF)', path: 'work/Gaming culture/Violence in Video Games and its Effects on Human Behaviour - Final Draft.pdf'},
+        {name: 'Rough Research Notes (PDF)', path: 'work/Gaming culture/Rough Research Notes - Violence in Video Games RP (1).pdf'},
+        {name: 'Notes to Research Paper (DOCX)', path: 'work/Gaming culture/Notes to research paper (1).docx'},
+      ],
     }
   };
 
@@ -160,7 +194,25 @@
       modalTools.innerHTML = data.tools
         .map(t => `<span class="modal-tag">${t}</span>`)
         .join('');
-      modalVisuals.innerHTML = '<div class="visual-placeholder"><svg viewBox="0 0 48 48" width="48" height="48"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 8-10 10 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><p>Deliverables & visuals will be added here</p></div>';
+      let visualsHTML = '';
+      if (data.images && data.images.length) {
+        visualsHTML += '<div class="modal-gallery">';
+        data.images.forEach(src => {
+          visualsHTML += '<img class="modal-img" src="' + encodeURI(src) + '" alt="" loading="lazy">';
+        });
+        visualsHTML += '</div>';
+      }
+      if (data.files && data.files.length) {
+        visualsHTML += '<div class="modal-files">';
+        data.files.forEach(f => {
+          visualsHTML += '<a class="modal-file-link" href="' + encodeURI(f.path) + '" target="_blank" rel="noopener noreferrer">' + f.name + '</a>';
+        });
+        visualsHTML += '</div>';
+      }
+      if (!visualsHTML) {
+        visualsHTML = '<div class="visual-placeholder"><svg viewBox="0 0 48 48" width="48" height="48"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="22" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 32l10-8 8 6 8-10 10 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><p>Deliverables & visuals will be added here</p></div>';
+      }
+      modalVisuals.innerHTML = visualsHTML;
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     });
